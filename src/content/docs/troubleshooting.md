@@ -58,6 +58,18 @@ Quick solutions to the most common setup and day-to-day issues in FTW.
 
 **What to check:** FTW avoids discharging the home battery into an EV only when it knows the EV charger's live load (and `battery_covers_ev` is off). Make sure your EV charger is added in FTW and reporting live charging power accurately, and check that no competing external controller is overriding the battery.
 
+## FTW says it cannot save readings (failing memory card) {#failing-card}
+
+**Symptom:** The box's page shows a banner: "FTW cannot save new readings. The memory card may be failing." The bell shows a notice about the box's disk, and your assistant's health check reports a storage problem. Today's totals may show the last values with a time ("Up to 13:35").
+
+**What it means:** The card on a Raspberry Pi has worn out or refuses writes. Control keeps running, and FTW keeps the newest readings in memory to save once the card works again. It is not a reason to unplug anything.
+
+**What to do:**
+1. Make a backup to **another disk** (a USB disk or your computer) from the backup card in the box's page. Keep older backups too: a backup made now may already hold damaged data.
+2. Put a fresh system on a **new card** and restore the backup there. Do not clone the old card, because a clone takes the damage along.
+
+Details: [Full backup and safe restore](https://github.com/srcfl/ftw/blob/master/docs/backup-and-restore.md#when-ftw-reports-damage-on-the-disk).
+
 ## QR code opens the app but nothing happens {#pairing-qr-nothing-happens}
 
 Typical for FTW in **Home Assistant** or **Docker**.

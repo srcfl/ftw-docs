@@ -72,6 +72,18 @@ Snabba lösningar på de vanligaste problemen vid installation och drift av FTW.
 
 **Kontrollera detta:** FTW kan bara undvika att tömma batteriet till elbilen när FTW känner till laddboxens faktiska effekt (och `battery_covers_ev` är av). Kontrollera att laddboxen är tillagd i FTW och rapporterar aktuell laddeffekt korrekt, samt att inget annat externt styrsystem styr batteriet samtidigt.
 
+## FTW kan inte spara avläsningar (minneskortet felar) {#failing-card}
+
+**Symptom:** Boxens sida visar en banderoll: "FTW cannot save new readings. The memory card may be failing." Klockan visar ett meddelande om boxens disk, och din assistents hälsokontroll rapporterar ett lagringsproblem. Dagens summor kan visa senaste värdena med en tid ("Up to 13:35").
+
+**Vad det betyder:** Kortet i en Raspberry Pi är slitet eller vägrar skriva. Styrningen fortsätter, och FTW håller de senaste avläsningarna i minnet för att spara dem när kortet fungerar igen. Det är ingen anledning att dra ur något.
+
+**Gör så här:**
+1. Ta en säkerhetskopia till **en annan disk** (en USB-disk eller din dator) från backupkortet på boxens sida. Behåll äldre kopior också: en kopia som tas nu kan redan innehålla skadad data.
+2. Lägg ett nytt system på ett **nytt kort** och återställ kopian där. Klona inte det gamla kortet, för en klon tar med sig skadan.
+
+Detaljer: [Full backup and safe restore](https://github.com/srcfl/ftw/blob/master/docs/backup-and-restore.md#when-ftw-reports-damage-on-the-disk) (på engelska).
+
 ## QR-koden öppnar appen men inget händer {#pairing-qr-nothing-happens}
 
 Vanligt när FTW kör i **Home Assistant** eller **Docker**.
