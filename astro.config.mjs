@@ -1,7 +1,26 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 
+
+// Headings may end in an explicit {#anchor}: strip it and use it as the id,
+// so the anchors listed in llms*.txt match the rendered page.
+function remarkHeadingAnchors() {
+  const walk = (node) => {
+    if (node.type === 'heading') {
+      const last = node.children?.[node.children.length - 1];
+      const m = last?.type === 'text' && last.value.match(/\s*\{#([a-z0-9-]+)\}\s*$/i);
+      if (m) {
+        last.value = last.value.slice(0, m.index);
+        node.data = { ...(node.data || {}), hProperties: { ...(node.data?.hProperties || {}), id: m[1].toLowerCase() } };
+      }
+    }
+    node.children?.forEach(walk);
+  };
+  return walk;
+}
+
 export default defineConfig({
+  markdown: { remarkPlugins: [remarkHeadingAnchors] },
   site: 'https://ftw.energy',
   base: '/docs',
   integrations: [

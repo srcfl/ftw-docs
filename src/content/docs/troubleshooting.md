@@ -57,3 +57,15 @@ Quick solutions to the most common setup and day-to-day issues in FTW.
 **Symptom:** Your home battery discharges while your EV is charging even though you disabled charging the car from the battery.
 
 **What to check:** FTW avoids discharging the home battery into an EV only when it knows the EV charger's live load (and `battery_covers_ev` is off). Make sure your EV charger is added in FTW and reporting live charging power accurately, and check that no competing external controller is overriding the battery.
+
+## QR code opens the app but nothing happens {#pairing-qr-nothing-happens}
+
+Typical for FTW in **Home Assistant** or **Docker**.
+
+- Don't use **Discover FTW box** (Swedish: **Hitta FTW-box**). It only looks for new FTW box hardware over Bluetooth.
+- **iPhone:** scan the QR with the Camera app and tap **Connect this box** when the app opens. If nothing appears, update the app, show a **new** QR (codes last 5 minutes), close the app completely and scan again.
+- **Android / web app:** scan from inside the app with **Scan the pairing QR**, or use **Enter pairing code**.
+- Already have a home or the demo open? Use **Settings → Homes → Pair a home**.
+- Make sure **FTW Cloud** is on, because Home Assistant pairing goes through it.
+
+Full guide: [Pairing the FTW App](/docs/getting-started/pairing/#home-assistant-qr).

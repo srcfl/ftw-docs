@@ -71,3 +71,15 @@ Snabba lösningar på de vanligaste problemen vid installation och drift av FTW.
 **Symptom:** Hembatteriet laddar ur medan elbilen laddar trots att du stängt av att batteriet ska täcka elbilsladdning.
 
 **Kontrollera detta:** FTW kan bara undvika att tömma batteriet till elbilen när FTW känner till laddboxens faktiska effekt (och `battery_covers_ev` är av). Kontrollera att laddboxen är tillagd i FTW och rapporterar aktuell laddeffekt korrekt, samt att inget annat externt styrsystem styr batteriet samtidigt.
+
+## QR-koden öppnar appen men inget händer {#pairing-qr-nothing-happens}
+
+Vanligt när FTW kör i **Home Assistant** eller **Docker**.
+
+- Använd inte **Hitta FTW-box** (engelska: **Discover FTW box**). Den letar bara efter ny FTW-box-hårdvara via Bluetooth.
+- **iPhone:** skanna QR-koden med Kamera-appen och tryck **Anslut den här boxen** när appen öppnas. Händer inget: uppdatera appen, visa en **ny** QR-kod (koder gäller i 5 minuter), stäng appen helt och skanna igen.
+- **Android / webbappen:** skanna inifrån appen med **Skanna QR-koden**, eller använd **Ange parkod**.
+- Har du redan ett hem eller demon öppen? Använd **Inställningar → Hem → Parkoppla ett hem**.
+- Se till att **FTW Cloud** är påslaget, eftersom parkoppling från Home Assistant går via det.
+
+Hela guiden: [Parkoppla FTW-appen](/docs/sv/getting-started/pairing/#home-assistant-qr).
