@@ -83,6 +83,18 @@ Snabba lösningar på de vanligaste problemen vid installation och drift av FTW.
 2. Lägg ett nytt system på ett **nytt kort** och återställ kopian där. Klona inte det gamla kortet, för en klon tar med sig skadan.
 
 Detaljer: [Full backup and safe restore](https://github.com/srcfl/ftw/blob/master/docs/backup-and-restore.md#when-ftw-reports-damage-on-the-disk) (på engelska).
+## Elbilsladdare som inte kan växla mellan 1 och 3 faser {#charger-phases}
+
+**Symptom:** FTW startar inte Charge now under 6 A, eller laddar en trefasbil med samma effekt på alla tre faserna när du väntade dig en.
+
+**Vad FTW gör:** För en OCPP-laddare frågar FTW om den kan växla från tre faser till en (`ConnectorSwitch3to1PhaseSupported`). Svarar laddaren nej, saknar nyckeln eller aldrig svarar, räknar FTW den som **oförmögen att växla**. Då körs laddaren på de faser den är kopplad till, tre eller en, och FTW beställer, planerar och räknar de faserna. En strömgräns gäller per fas, så "6 A på en fas" till en sådan laddare ger en trefasbil 6 A på alla tre, cirka 4,1 kW, mer än FTW planerat för din säkring.
+
+**Vad du kan vänta dig:**
+- Charge now, solladdning och planen använder laddarens kopplade faser. FTW höjer aldrig en begäran över det du bad om.
+- En Charge now under 6 A på tre faser körs inte, eftersom tre faser behöver minst 6 A var. Välj högre ström eller vänta på mer solöverskott.
+- Laddare som växlar fas, och laddare med Lua-drivrutin, påverkas inte.
+
+Mer: [OCPP, "One phase or three"](https://github.com/srcfl/ftw/blob/master/docs/ocpp.md#one-phase-or-three) (på engelska).
 
 ## QR-koden öppnar appen men inget händer {#pairing-qr-nothing-happens}
 
