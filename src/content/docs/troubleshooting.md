@@ -69,6 +69,18 @@ Quick solutions to the most common setup and day-to-day issues in FTW.
 2. Put a fresh system on a **new card** and restore the backup there. Do not clone the old card, because a clone takes the damage along.
 
 Details: [Full backup and safe restore](https://github.com/srcfl/ftw/blob/master/docs/backup-and-restore.md#when-ftw-reports-damage-on-the-disk).
+## EV charger that cannot switch between 1 and 3 phases {#charger-phases}
+
+**Symptom:** FTW will not start Charge now below 6 A, or charges a three-phase car at the same power on all three phases when you expected one.
+
+**What FTW does:** For an OCPP charger FTW asks whether it can switch from three phases to one (`ConnectorSwitch3to1PhaseSupported`). If the charger answers no, leaves it out or never answers, FTW treats it as **not able to switch**. It then runs the charger on the phases it is wired on, three or one, and orders, plans and counts those phases. A current limit is per phase, so asking such a charger for "6 A on one phase" would give a three-phase car 6 A on all three, about 4.1 kW, which is more than FTW planned for your fuse.
+
+**What to expect:**
+- Charge now, solar charging and the plan use the charger's wired phases. FTW never raises a request above what you asked for.
+- A Charge now below 6 A on three phases does not run, because three phases need at least 6 A each. Choose a higher current, or wait for more solar surplus.
+- Chargers that do switch phases, and chargers set up with a Lua driver, are not affected.
+
+More: [OCPP, "One phase or three"](https://github.com/srcfl/ftw/blob/master/docs/ocpp.md#one-phase-or-three).
 
 ## QR code opens the app but nothing happens {#pairing-qr-nothing-happens}
 
