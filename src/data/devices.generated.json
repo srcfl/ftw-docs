@@ -1,0 +1,5112 @@
+{
+  "source": "srcfl/device-drivers",
+  "schema_version": "sourceful.driver-support-status/v1",
+  "targets": [
+    "ftw-core",
+    "blixt-l1"
+  ],
+  "stats": {
+    "manufacturers": 78,
+    "model_families": 188,
+    "drivers": 101
+  },
+  "manufacturers": [
+    {
+      "name": "ABB",
+      "model_families": [
+        {
+          "name": "B Series / M4M",
+          "variants": [
+            "A43",
+            "A44",
+            "B23",
+            "B24",
+            "M4M 20",
+            "M4M 30"
+          ],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "abb_meter",
+              "version": "1.0.7",
+              "ders": [
+                "meter"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Community driver, untested"
+        },
+        {
+          "name": "Terra AC",
+          "variants": [
+            "Terra AC 11kW",
+            "Terra AC 22kW",
+            "Terra AC 7.4kW"
+          ],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "abb_terra",
+              "version": "1.1.2",
+              "ders": [
+                "ev"
+              ],
+              "control": true
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Control written from ABB's TAC Modbus Communication v1.7 (July 2022); not yet confirmed on hardware. Modbus TCP is enabled in the Terra Config app. Set phases: 1 for a single-phase installation."
+        }
+      ]
+    },
+    {
+      "name": "Accuenergy",
+      "model_families": [
+        {
+          "name": "Acuvim II",
+          "variants": [
+            "Acuvim II"
+          ],
+          "regions": [
+            "EU"
+          ],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "acuvim",
+              "version": "0.4.5",
+              "ders": [
+                "meter"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Three-phase revenue-grade meter; POI meter on Blixt L1 sites."
+        }
+      ]
+    },
+    {
+      "name": "Acrel",
+      "model_families": [
+        {
+          "name": "DTSD Series",
+          "variants": [
+            "DTSD1352"
+          ],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "acrel",
+              "version": "1.0.5",
+              "ders": [
+                "meter"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Community driver, untested"
+        }
+      ]
+    },
+    {
+      "name": "Aidon",
+      "model_families": [
+        {
+          "name": "RJ11 P1/DSMR",
+          "variants": [
+            6442,
+            6490,
+            6492
+          ],
+          "regions": [
+            "DK",
+            "SE"
+          ],
+          "protocols": [
+            {
+              "protocol": "serial",
+              "driver": "p1_meter",
+              "version": "2.0.3",
+              "ders": [
+                "meter"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "115200 baud, 8N1, DSMR v5.0.2"
+        },
+        {
+          "name": "RJ45 HAN/NVE",
+          "variants": [
+            6474,
+            6484,
+            6534,
+            6540,
+            6550,
+            6560
+          ],
+          "regions": [
+            "NO",
+            "SE"
+          ],
+          "protocols": [
+            {
+              "protocol": "serial",
+              "driver": "p1_hdlc",
+              "version": "2.0.2",
+              "ders": [
+                "meter"
+              ],
+              "control": false
+            },
+            {
+              "protocol": "serial",
+              "driver": "p1_meter",
+              "version": "2.0.3",
+              "ders": [
+                "meter"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "2400 baud, 8E1, HDLC/DLMS/COSEM"
+        }
+      ]
+    },
+    {
+      "name": "Alfen",
+      "model_families": [
+        {
+          "name": "Eve Series (NG9xx)",
+          "variants": [
+            "NG910",
+            "NG920"
+          ],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "alfen",
+              "version": "1.1.2",
+              "ders": [
+                "ev"
+              ],
+              "control": true
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Control written from Alfen's Modbus for ACE configuration guide v1.0 (May 2025); not yet confirmed on hardware. Needs Active Load Balancing (a paid licence) with data source Energy Management System, and Allow writing maximum currents, set in ACE Service Installer. Set phases: 1 for a single-phase installation."
+        }
+      ]
+    },
+    {
+      "name": "AlphaESS",
+      "model_families": [
+        {
+          "name": "G2 Series",
+          "variants": [
+            "G2-H30",
+            "G2-H50"
+          ],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "alphaess",
+              "version": "1.3.2",
+              "ders": [
+                "pv",
+                "battery",
+                "meter"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Community driver, untested"
+        },
+        {
+          "name": "Smile Series",
+          "variants": [
+            "Smile-B3",
+            "Smile-B3-Plus",
+            "Smile-Hi10",
+            "Smile-Hi5",
+            "Smile5"
+          ],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "alphaess",
+              "version": "1.3.2",
+              "ders": [
+                "pv",
+                "battery",
+                "meter"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Community driver, untested"
+        }
+      ]
+    },
+    {
+      "name": "Ambibox",
+      "model_families": [
+        {
+          "name": "Ambibox V2X",
+          "variants": [],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "mqtt",
+              "driver": "ambibox_v2x",
+              "version": "1.1.1",
+              "ders": [
+                "v2x_charger"
+              ],
+              "control": true
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Ambibox bidirectional V2X charger via MQTT."
+        },
+        {
+          "name": "V2X Charger",
+          "variants": [],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "mqtt",
+              "driver": "ambibox",
+              "version": "1.2.0",
+              "ders": [
+                "battery",
+                "meter",
+                "v2x_charger"
+              ],
+              "control": true
+            }
+          ],
+          "firmware_versions": "",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "name": "ATMOCE",
+      "model_families": [
+        {
+          "name": "MC100 M-Combiner",
+          "variants": [
+            "MC100"
+          ],
+          "regions": [
+            "EU",
+            "INT"
+          ],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "atmoce",
+              "version": "1.1.2",
+              "ders": [
+                "battery",
+                "meter",
+                "pv"
+              ],
+              "control": true
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Combiner with integrated gateway module"
+        },
+        {
+          "name": "MC100-T Three-Phase M-Combiner",
+          "variants": [
+            "MC100-T"
+          ],
+          "regions": [
+            "EU",
+            "INT"
+          ],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "atmoce",
+              "version": "1.1.2",
+              "ders": [
+                "battery",
+                "meter",
+                "pv"
+              ],
+              "control": true
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Three-phase combiner with integrated gateway, supports MI microinverters and M-ELV batteries"
+        },
+        {
+          "name": "MG100 M-Gateway",
+          "variants": [
+            "MG100"
+          ],
+          "regions": [
+            "EU",
+            "INT"
+          ],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "atmoce",
+              "version": "1.1.2",
+              "ders": [
+                "battery",
+                "meter",
+                "pv"
+              ],
+              "control": true
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Standalone gateway module"
+        }
+      ]
+    },
+    {
+      "name": "Carlo Gavazzi",
+      "model_families": [
+        {
+          "name": "EM Series",
+          "variants": [
+            "EM24",
+            "EM300",
+            "EM340",
+            "EM530",
+            "ET300"
+          ],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "carlo_gavazzi",
+              "version": "1.0.6",
+              "ders": [
+                "meter"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Community driver, untested"
+        }
+      ]
+    },
+    {
+      "name": "Chint",
+      "model_families": [
+        {
+          "name": "DSU Series",
+          "variants": [
+            "DDSU666",
+            "DTSU666"
+          ],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "chint",
+              "version": "1.0.6",
+              "ders": [
+                "meter"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Community driver, untested"
+        }
+      ]
+    },
+    {
+      "name": "Circutor",
+      "model_families": [
+        {
+          "name": "CEM / CVM",
+          "variants": [
+            "CEM M-ETH",
+            "CEM-C21",
+            "CVM-C10"
+          ],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "circutor",
+              "version": "1.0.6",
+              "ders": [
+                "meter"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Community driver, untested"
+        }
+      ]
+    },
+    {
+      "name": "CTC",
+      "model_families": [
+        {
+          "name": "EcoZenith i250/i255",
+          "variants": [
+            "EcoZenith i255"
+          ],
+          "regions": [
+            "SE"
+          ],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "ctc_ecozenith",
+              "version": "0.2.0",
+              "ders": [
+                "heatpump"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "display 2024-07-19",
+          "notes": "Read-only heat-pump telemetry over Modbus TCP (BMS), function code 3, register numbers as listed by CTC. The controller does not answer an address it lacks, so only documented i250 registers are read. Reports no compressor electrical power; with the owner's rating the driver estimates it, and the heat to the house and hot water. Ran in FTW on one i255 on 2026-11-10 and 2026-11-11; not run on an i250."
+        }
+      ]
+    },
+    {
+      "name": "CTEK",
+      "model_families": [
+        {
+          "name": "CTEK Chargestorm (API v1)",
+          "variants": [
+            "Chargestorm Connected 2",
+            "Chargestorm Connected 3"
+          ],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "ctek",
+              "version": "0.3.5",
+              "ders": [
+                "ev"
+              ],
+              "control": true
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "CTEK Chargestorm Connected 2/3 via Modbus/TCP Automation API v1 (CSOS ≥ 4.9.3). Full telemetry + current-limit control."
+        },
+        {
+          "name": "CTEK Chargestorm (API v2)",
+          "variants": [
+            "Chargestorm Connected 2",
+            "Chargestorm Connected 3"
+          ],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "ctek_v2",
+              "version": "0.3.5",
+              "ders": [
+                "ev"
+              ],
+              "control": true
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "CTEK Chargestorm Connected 2/3 via Modbus/TCP Automation API v2 (CSOS ≥ 4.9.3). Full telemetry + current-limit control."
+        },
+        {
+          "name": "CTEK Chargestorm (Modbus + MQTT)",
+          "variants": [
+            "Chargestorm Connected 2",
+            "Chargestorm Connected 3"
+          ],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "ctek_hybrid",
+              "version": "0.3.4",
+              "ders": [
+                "ev"
+              ],
+              "control": true
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "CTEK Chargestorm Connected 2/3 — MQTT for state + live telemetry (preferred), Modbus/TCP for control + telemetry fallback."
+        }
+      ]
+    },
+    {
+      "name": "Deye",
+      "model_families": [
+        {
+          "name": "Deye microinverter",
+          "variants": [],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "deye_micro",
+              "version": "0.1.0",
+              "ders": [
+                "pv"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Needs an FTW Core that knows solarman_serial. Read on two 600 W inverters with two inputs."
+        },
+        {
+          "name": "SUN Single-Phase Hybrid (LV)",
+          "variants": [
+            "SUN-5K-SG01LP1-EU",
+            "SUN-6K-SG01LP1-EU",
+            "SUN-8K-SG01LP1-EU"
+          ],
+          "regions": [
+            "EU"
+          ],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "deye",
+              "version": "2.2.1",
+              "ders": [
+                "battery",
+                "meter",
+                "pv"
+              ],
+              "control": true
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Single-phase hybrid with LV battery"
+        },
+        {
+          "name": "SUN String (Grid-Tie)",
+          "variants": [
+            "SUN-10K-G",
+            "SUN-12K-G",
+            "SUN-8K-G"
+          ],
+          "regions": [
+            "EU",
+            "INT"
+          ],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "deye",
+              "version": "2.2.1",
+              "ders": [
+                "battery",
+                "meter",
+                "pv"
+              ],
+              "control": true
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Three-phase grid-tie string inverter (PV + meter only)"
+        },
+        {
+          "name": "SUN Three-Phase HV Hybrid",
+          "variants": [
+            "SUN-10K-SG04LP3-EU",
+            "SUN-12K-SG04LP3-EU",
+            "SUN-5K-SG04LP3-EU",
+            "SUN-6K-SG04LP3-EU",
+            "SUN-8K-SG04LP3-EU"
+          ],
+          "regions": [
+            "EU"
+          ],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "deye",
+              "version": "2.2.1",
+              "ders": [
+                "battery",
+                "meter",
+                "pv"
+              ],
+              "control": true
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Three-phase hybrid with HV battery"
+        },
+        {
+          "name": "SUN Three-Phase Hybrid",
+          "variants": [
+            "SUN-10K-SG01HP3-EU-AM2",
+            "SUN-12K-SG01HP3-EU-AM2",
+            "SUN-15K-SG01HP3-EU-AM2",
+            "SUN-20K-SG01HP3-EU-AM2",
+            "SUN-25K-SG01HP3-EU-AM2",
+            "SUN-5K-SG01HP3-EU-AM2",
+            "SUN-6K-SG01HP3-EU-AM2",
+            "SUN-8K-SG01HP3-EU-AM2"
+          ],
+          "regions": [
+            "EU"
+          ],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "deye",
+              "version": "2.2.1",
+              "ders": [
+                "battery",
+                "meter",
+                "pv"
+              ],
+              "control": true
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Three-phase hybrid, supports LV and HV variants with runtime detection"
+        },
+        {
+          "name": "SUN-xK-SG0xLP3 / HP3 hybrid",
+          "variants": [
+            "SUN-12K-SG04LP3",
+            "SUN-50K-SG01HP3"
+          ],
+          "regions": [
+            "EU"
+          ],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "deye-svk",
+              "version": "0.2.5",
+              "ders": [
+                "battery"
+              ],
+              "control": true
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Lean SvK sibling of deye; validated on Deye SvK bench under Blixt L1."
+        }
+      ]
+    },
+    {
+      "name": "Easee",
+      "model_families": [
+        {
+          "name": "Easee Cloud",
+          "variants": [
+            "Charge",
+            "Home"
+          ],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "http",
+              "driver": "easee_cloud",
+              "version": "1.5.4",
+              "ders": [
+                "ev"
+              ],
+              "control": true
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Easee Home/Charge via Cloud REST API. No local protocol needed."
+        }
+      ]
+    },
+    {
+      "name": "Eastron",
+      "model_families": [
+        {
+          "name": "SDM630",
+          "variants": [
+            "SDM630-Modbus"
+          ],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "sdm630",
+              "version": "2.0.2",
+              "ders": [
+                "meter"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "name": "Enphase",
+      "model_families": [
+        {
+          "name": "Enphase IQ Gateway",
+          "variants": [],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "http",
+              "driver": "enphase",
+              "version": "0.1.0",
+              "ders": [
+                "pv",
+                "meter"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Needs a token the system's owner makes at entrez.enphaseenergy.com. Readings not taken from a real gateway yet."
+        }
+      ]
+    },
+    {
+      "name": "ESPHome",
+      "model_families": [
+        {
+          "name": "DSMR web_server v3 P1 reader",
+          "variants": [
+            "SlimmeLezer+",
+            "Sourceful Zap P1"
+          ],
+          "regions": [
+            "BE",
+            "DK",
+            "NL",
+            "SE"
+          ],
+          "protocols": [
+            {
+              "protocol": "http",
+              "driver": "esphome_dsmr",
+              "version": "1.0.8",
+              "ders": [
+                "meter"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "DSMR 2022.10.1 on SlimmeLezer+; Sourceful Zap open firmware",
+          "notes": "Name-derived phase object_ids live-validated on SlimmeLezer+; explicit Sourceful aliases retained."
+        }
+      ]
+    },
+    {
+      "name": "Etrel",
+      "model_families": [
+        {
+          "name": "INCH",
+          "variants": [
+            "INCH Duo",
+            "INCH Home",
+            "INCH Pro"
+          ],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "etrel",
+              "version": "1.1.2",
+              "ders": [
+                "ev"
+              ],
+              "control": true
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Control written from Etrel's INCH SmartHome Modbus TCP register list; not yet confirmed on hardware. Duo: connector 1 only."
+        }
+      ]
+    },
+    {
+      "name": "Ferroamp",
+      "model_families": [
+        {
+          "name": "DC2 V2X",
+          "variants": [
+            "DC2 V2X 20 kW"
+          ],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "mqtt",
+              "driver": "ferroamp_dc2_v2x",
+              "version": "2.1.1",
+              "ders": [
+                "v2x_charger"
+              ],
+              "control": true
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Bidirectional DC charger (CCS2) on Ferroamp DC nanogrid. MQTT broker on charger port 1883 with auth. Must be in Manual mode for MQTT control. Always paired with EnergyHub."
+        },
+        {
+          "name": "EnergyHub",
+          "variants": [
+            "EnergyHub XL"
+          ],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "mqtt",
+              "driver": "ferroamp",
+              "version": "2.3.0",
+              "ders": [
+                "battery",
+                "meter",
+                "pv"
+              ],
+              "control": true
+            },
+            {
+              "protocol": "modbus",
+              "driver": "ferroamp_modbus",
+              "version": "2.2.3",
+              "ders": [
+                "battery",
+                "meter",
+                "pv"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "MQTT broker on the EnergyHub, port 1883 with default auth."
+        }
+      ]
+    },
+    {
+      "name": "Fox ESS",
+      "model_families": [
+        {
+          "name": "1K5 (Three-Phase Hybrid)",
+          "variants": [
+            "1K5-HI-10-V1",
+            "1K5-HI-12-V1",
+            "1K5-HI-15-V1",
+            "1K5-HI-5-V1",
+            "1K5-HI-8-V1"
+          ],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "foxess_h3_smart",
+              "version": "0.11.0",
+              "ders": [
+                "pv",
+                "battery",
+                "meter"
+              ],
+              "control": true
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Telemetry and battery control validated on 1K5-HI-10-V1 hardware: PV string power agrees with V*A, pv + battery + load balances the grid CT, and battery dispatch through the remote-control block is validated in charge, discharge and hold."
+        },
+        {
+          "name": "H3-Smart",
+          "variants": [],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "foxess_h3_smart",
+              "version": "0.11.0",
+              "ders": [
+                "pv",
+                "battery",
+                "meter"
+              ],
+              "control": true
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Shares the 1K5 register map; not yet tested on H3-Smart hardware."
+        }
+      ]
+    },
+    {
+      "name": "Fronius",
+      "model_families": [
+        {
+          "name": "Fronius Primo (Classic)",
+          "variants": [
+            "Primo 3.0",
+            "Primo 3.5",
+            "Primo 3.6",
+            "Primo 4.0",
+            "Primo 4.6",
+            "Primo 5.0",
+            "Primo 6.0",
+            "Primo 8.2"
+          ],
+          "regions": [
+            "EU",
+            "INT"
+          ],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "fronius",
+              "version": "2.3.2",
+              "ders": [
+                "battery",
+                "meter",
+                "pv"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Classic single-phase string inverter"
+        },
+        {
+          "name": "Fronius Symo (Classic)",
+          "variants": [
+            "Symo 10.0",
+            "Symo 12.5",
+            "Symo 15.0",
+            "Symo 17.5",
+            "Symo 20.0",
+            "Symo 3.0",
+            "Symo 3.7",
+            "Symo 4.5",
+            "Symo 5.0",
+            "Symo 6.0",
+            "Symo 7.0",
+            "Symo 8.2"
+          ],
+          "regions": [
+            "EU",
+            "INT"
+          ],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "fronius",
+              "version": "2.3.2",
+              "ders": [
+                "battery",
+                "meter",
+                "pv"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Classic three-phase string inverter"
+        },
+        {
+          "name": "Fronius Tauro",
+          "variants": [
+            "Tauro 100-3-D",
+            "Tauro 50-3-D"
+          ],
+          "regions": [
+            "EU",
+            "INT"
+          ],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "fronius",
+              "version": "2.3.2",
+              "ders": [
+                "battery",
+                "meter",
+                "pv"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Commercial/industrial three-phase inverter"
+        },
+        {
+          "name": "Fronius Verto",
+          "variants": [],
+          "regions": [
+            "EU"
+          ],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "fronius",
+              "version": "2.3.2",
+              "ders": [
+                "battery",
+                "meter",
+                "pv"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "New Gen25 platform"
+        },
+        {
+          "name": "Primo GEN24",
+          "variants": [
+            "Primo GEN24 3.0",
+            "Primo GEN24 3.6",
+            "Primo GEN24 4.0",
+            "Primo GEN24 4.6",
+            "Primo GEN24 5.0",
+            "Primo GEN24 6.0"
+          ],
+          "regions": [
+            "EU"
+          ],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "fronius",
+              "version": "2.3.2",
+              "ders": [
+                "battery",
+                "meter",
+                "pv"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Single-phase hybrid inverter"
+        },
+        {
+          "name": "Smart Meter TS",
+          "variants": [],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "fronius_smart_meter",
+              "version": "2.1.4",
+              "ders": [
+                "meter"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": ""
+        },
+        {
+          "name": "Solar API (All Models)",
+          "variants": [],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "http",
+              "driver": "fronius_api",
+              "version": "1.0.2",
+              "ders": [
+                "pv",
+                "meter"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "HTTP alternative to Modbus driver, read-only"
+        },
+        {
+          "name": "Symo GEN24",
+          "variants": [
+            "Symo GEN24 10.0",
+            "Symo GEN24 12.0",
+            "Symo GEN24 15.0",
+            "Symo GEN24 20.0",
+            "Symo GEN24 6.0",
+            "Symo GEN24 8.0"
+          ],
+          "regions": [
+            "EU"
+          ],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "fronius",
+              "version": "2.3.2",
+              "ders": [
+                "battery",
+                "meter",
+                "pv"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Three-phase hybrid inverter, tested"
+        }
+      ]
+    },
+    {
+      "name": "GARO",
+      "model_families": [
+        {
+          "name": "GLB",
+          "variants": [
+            "GLB+"
+          ],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "http",
+              "driver": "garo_glb",
+              "version": "0.1.0",
+              "ders": [
+                "ev"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "8.4",
+          "notes": "Telemetry only. Status read from the local REST API; no control."
+        }
+      ]
+    },
+    {
+      "name": "Ginlong Solis",
+      "model_families": [
+        {
+          "name": "Solis string inverter",
+          "variants": [
+            "1P-G4",
+            "3P-G4",
+            "S5-GC",
+            "S6-GR1P"
+          ],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "solis_string",
+              "version": "1.1.4",
+              "ders": [
+                "pv"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Solis non-hybrid PV inverters via Modbus TCP."
+        }
+      ]
+    },
+    {
+      "name": "go-e",
+      "model_families": [
+        {
+          "name": "go-e Charger (HTTP API v2)",
+          "variants": [
+            "Gemini flex 11kW",
+            "Gemini flex 22kW",
+            "go-e Pro"
+          ],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "http",
+              "driver": "goe_http",
+              "version": "1.1.1",
+              "ders": [
+                "ev"
+              ],
+              "control": true
+            }
+          ],
+          "firmware_versions": "051.4 and later",
+          "notes": "Control written from go-e's HTTP API v2 documentation (http-en.md, apikeys-en.md); not yet confirmed on hardware. Turn on HTTP API v2 in the go-e app. Sets amp and frc; frc=1 stops the charger and stays until FTW or the owner changes it."
+        },
+        {
+          "name": "go-e Charger (Modbus TCP)",
+          "variants": [
+            "Gemini flex 11kW",
+            "Gemini flex 22kW",
+            "go-e Pro"
+          ],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "goe",
+              "version": "1.1.1",
+              "ders": [
+                "ev"
+              ],
+              "control": true
+            }
+          ],
+          "firmware_versions": "55.6 and later",
+          "notes": "Control written from go-e's Modbus documentation for API v2 firmware (modbus-en.md); not yet confirmed on hardware. Turn on Modbus in the go-e app. Writes AMPERE_VOLATILE (299) and FORCE_STATE (337, firmware 55.6 and later) with function 16. Earlier releases read registers go-e does not document."
+        }
+      ]
+    },
+    {
+      "name": "Growatt",
+      "model_families": [
+        {
+          "name": "MAX Series (Three-Phase Commercial)",
+          "variants": [
+            "MAX100",
+            "MAX110",
+            "MAX125",
+            "MAX50",
+            "MAX60",
+            "MAX70",
+            "MAX75",
+            "MAX80"
+          ],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "growatt",
+              "version": "2.2.3",
+              "ders": [
+                "pv",
+                "battery",
+                "meter"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Community driver, untested"
+        },
+        {
+          "name": "MIC Series (Micro)",
+          "variants": [
+            "MIC1000",
+            "MIC1500",
+            "MIC2000",
+            "MIC2500",
+            "MIC3000",
+            "MIC600",
+            "MIC750"
+          ],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "growatt",
+              "version": "2.2.3",
+              "ders": [
+                "pv",
+                "battery",
+                "meter"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Community driver, untested"
+        },
+        {
+          "name": "MIN Series (Single-Phase String)",
+          "variants": [
+            "MIN2500",
+            "MIN3000",
+            "MIN3600",
+            "MIN4200",
+            "MIN4600",
+            "MIN5000",
+            "MIN6000"
+          ],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "growatt",
+              "version": "2.2.3",
+              "ders": [
+                "pv",
+                "battery",
+                "meter"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Community driver, untested"
+        },
+        {
+          "name": "MOD Series (Three-Phase String)",
+          "variants": [
+            "MOD10000",
+            "MOD3000",
+            "MOD4000",
+            "MOD5000",
+            "MOD6000",
+            "MOD7000",
+            "MOD8000",
+            "MOD9000"
+          ],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "growatt",
+              "version": "2.2.3",
+              "ders": [
+                "pv",
+                "battery",
+                "meter"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Community driver, untested"
+        },
+        {
+          "name": "SPH Series (Single-Phase Hybrid)",
+          "variants": [
+            "SPH3000",
+            "SPH3600",
+            "SPH4000",
+            "SPH4600",
+            "SPH5000",
+            "SPH6000"
+          ],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "growatt",
+              "version": "2.2.3",
+              "ders": [
+                "pv",
+                "battery",
+                "meter"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Community driver, untested"
+        },
+        {
+          "name": "SPH-TL3 Series (Three-Phase Hybrid)",
+          "variants": [
+            "SPH10000TL3",
+            "SPH5000TL3",
+            "SPH6000TL3",
+            "SPH8000TL3"
+          ],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "growatt",
+              "version": "2.2.3",
+              "ders": [
+                "pv",
+                "battery",
+                "meter"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Community driver, untested"
+        }
+      ]
+    },
+    {
+      "name": "HardyBarth",
+      "model_families": [
+        {
+          "name": "eCB1 and Salia controllers",
+          "variants": [
+            "cPH1",
+            "cPH2",
+            "cPu2"
+          ],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "http",
+              "driver": "hardybarth",
+              "version": "1.1.1",
+              "ders": [
+                "ev"
+              ],
+              "control": true
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Control written from the eCB1 REST API 1.3 (apidoc.ecb1.de) and the eCharge Salia REST API (docs.echarge.de); not yet confirmed on hardware. eCB1: sets manual mode, manualmodeamp, start and stop. Salia: sets grid_current_limit; firmware 2.3.81 and later needs api_key from the web UI, and power needs the station's meter. Earlier releases read /api/status, which neither controller documents."
+        }
+      ]
+    },
+    {
+      "name": "Home Assistant",
+      "model_families": [
+        {
+          "name": "Charger (Home Assistant MQTT)",
+          "variants": [
+            "myenergi zappi"
+          ],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "mqtt",
+              "driver": "home_assistant_charger",
+              "version": "0.2.0",
+              "ders": [
+                "ev"
+              ],
+              "control": true
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Any charger Home Assistant reads and steers through its own integration. One Home Assistant automation publishes power, cable, charging, session energy and the current the charger is set to give; a second one turns FTW's order (amps per phase, 0 to stop, or release) into the integration's own service calls. A charger that only starts and stops, such as a zappi in Fast and Stop, runs with on_off. Written from Home Assistant's MQTT and template documentation and tested with the Lua harness; not yet run against a charger. docs/home-assistant-charger.md has both automations."
+        },
+        {
+          "name": "Vehicle (Home Assistant MQTT)",
+          "variants": [
+            "Model Y"
+          ],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "mqtt",
+              "driver": "home_assistant_vehicle",
+              "version": "0.1.1",
+              "ders": [
+                "vehicle"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Read-only. FTW reads the car's charge level, charge limit, charging state, charge cable and place from a message a Home Assistant automation publishes over MQTT. FTW cannot control the car through it: the driver only listens and sends nothing back to Home Assistant. Control the charge with a charger FTW can control. Tested with recorded messages from a Model Y on the Tesla Custom Integration; the cable and place fields have not run on a car. Does not wake the car."
+        }
+      ]
+    },
+    {
+      "name": "Hoymiles",
+      "model_families": [
+        {
+          "name": "HM Series",
+          "variants": [
+            "HM-1000",
+            "HM-1200",
+            "HM-1500",
+            "HM-300",
+            "HM-350",
+            "HM-400",
+            "HM-600",
+            "HM-700",
+            "HM-800"
+          ],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "http",
+              "driver": "opendtu",
+              "version": "1.0.2",
+              "ders": [
+                "pv",
+                "meter"
+              ],
+              "control": false
+            },
+            {
+              "protocol": "mqtt",
+              "driver": "opendtu_mqtt",
+              "version": "1.0.3",
+              "ders": [
+                "pv",
+                "meter"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Requires OpenDTU or Ahoy DTU hardware (ESP32)"
+        },
+        {
+          "name": "HMS Series",
+          "variants": [
+            "HMS-1000",
+            "HMS-1600",
+            "HMS-1800",
+            "HMS-2000",
+            "HMS-300",
+            "HMS-350",
+            "HMS-400",
+            "HMS-500",
+            "HMS-600",
+            "HMS-700",
+            "HMS-800",
+            "HMS-900"
+          ],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "mqtt",
+              "driver": "opendtu_mqtt",
+              "version": "1.0.3",
+              "ders": [
+                "pv",
+                "meter"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "MQTT alternative, requires OpenDTU MQTT configured"
+        },
+        {
+          "name": "HMS Series (WiFi)",
+          "variants": [
+            "HMS-1000",
+            "HMS-1600",
+            "HMS-1800",
+            "HMS-2000",
+            "HMS-300",
+            "HMS-350",
+            "HMS-400",
+            "HMS-500",
+            "HMS-600",
+            "HMS-700",
+            "HMS-800",
+            "HMS-900"
+          ],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "http",
+              "driver": "opendtu",
+              "version": "1.0.2",
+              "ders": [
+                "pv",
+                "meter"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Requires OpenDTU or Ahoy DTU hardware (ESP32)"
+        },
+        {
+          "name": "HMT Series",
+          "variants": [
+            "HMT-1600",
+            "HMT-1800",
+            "HMT-2000",
+            "HMT-2250"
+          ],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "mqtt",
+              "driver": "opendtu_mqtt",
+              "version": "1.0.3",
+              "ders": [
+                "pv",
+                "meter"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "MQTT alternative, requires OpenDTU MQTT configured"
+        },
+        {
+          "name": "HMT Series (Three-Phase)",
+          "variants": [
+            "HMT-1600",
+            "HMT-1800",
+            "HMT-2000",
+            "HMT-2250"
+          ],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "http",
+              "driver": "opendtu",
+              "version": "1.0.2",
+              "ders": [
+                "pv",
+                "meter"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Requires OpenDTU or Ahoy DTU hardware (ESP32)"
+        }
+      ]
+    },
+    {
+      "name": "Huawei",
+      "model_families": [
+        {
+          "name": "LUNA2000 (Battery)",
+          "variants": [
+            "LUNA2000-10-S0",
+            "LUNA2000-15-S0",
+            "LUNA2000-5-S0"
+          ],
+          "regions": [
+            "EU"
+          ],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "huawei",
+              "version": "2.3.0",
+              "ders": [
+                "battery",
+                "meter",
+                "pv"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "High-voltage lithium battery modules (5/10/15 kWh). From 2.2.0 the driver reports 37046/37048 (maximum charge/discharge power) as available power; they are not shown to be live on hardware. Battery temperature, power and SoC come from energy storage unit 1 only. Temperature and limits are read only once unit 1 reports a rated power above 0."
+        },
+        {
+          "name": "SUN2000 (Single-Phase)",
+          "variants": [
+            "SUN2000-2KTL-L1",
+            "SUN2000-3KTL-L1",
+            "SUN2000-4KTL-L1",
+            "SUN2000-5KTL-L1",
+            "SUN2000-6KTL-L1"
+          ],
+          "regions": [
+            "EU"
+          ],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "huawei",
+              "version": "2.3.0",
+              "ders": [
+                "battery",
+                "meter",
+                "pv"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Single-phase residential inverter"
+        },
+        {
+          "name": "SUN2000 (Three-Phase Commercial)",
+          "variants": [
+            "SUN2000-12KTL-M2",
+            "SUN2000-15KTL-M2",
+            "SUN2000-17KTL-M2",
+            "SUN2000-20KTL-M2",
+            "SUN2000-25KTL-M5",
+            "SUN2000-30KTL-M3",
+            "SUN2000-36KTL",
+            "SUN2000-40KTL-M3",
+            "SUN2000-50KTL-M3"
+          ],
+          "regions": [
+            "EU",
+            "INT"
+          ],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "huawei",
+              "version": "2.3.0",
+              "ders": [
+                "battery",
+                "meter",
+                "pv"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Three-phase commercial string inverter"
+        },
+        {
+          "name": "SUN2000 (Three-Phase Residential)",
+          "variants": [
+            "SUN2000-10KTL-M1",
+            "SUN2000-3KTL-M1",
+            "SUN2000-4KTL-M1",
+            "SUN2000-5KTL-M1",
+            "SUN2000-6KTL-M1",
+            "SUN2000-8KTL-M1"
+          ],
+          "regions": [
+            "EU"
+          ],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "huawei",
+              "version": "2.3.0",
+              "ders": [
+                "battery",
+                "meter",
+                "pv"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Three-phase residential inverter, tested with SUN2000-10KTL-M1"
+        },
+        {
+          "name": "SmartLogger",
+          "variants": [
+            "SmartLogger 1000A",
+            "SmartLogger 3000A"
+          ],
+          "regions": [
+            "EU",
+            "INT"
+          ],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "huawei",
+              "version": "2.3.0",
+              "ders": [
+                "battery",
+                "meter",
+                "pv"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "C&I aggregator gateway, Modbus TCP server"
+        }
+      ]
+    },
+    {
+      "name": "Iskraemeco",
+      "model_families": [
+        {
+          "name": "AM550",
+          "variants": [
+            "AM550 DLMS",
+            "AM550 DSMR"
+          ],
+          "regions": [
+            "BE",
+            "NL",
+            "SI"
+          ],
+          "protocols": [
+            {
+              "protocol": "serial",
+              "driver": "p1_meter",
+              "version": "2.0.3",
+              "ders": [
+                "meter"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "115200 8N1 (DSMR) or 38400 8N1 (SI custom)"
+        }
+      ]
+    },
+    {
+      "name": "Janitza",
+      "model_families": [
+        {
+          "name": "UMG Series",
+          "variants": [
+            "UMG 511",
+            "UMG 512",
+            "UMG 604 Pro",
+            "UMG 806",
+            "UMG 96",
+            "UMG 96RM"
+          ],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "janitza",
+              "version": "1.0.6",
+              "ders": [
+                "meter"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Community driver, untested"
+        }
+      ]
+    },
+    {
+      "name": "Kaifa",
+      "model_families": [
+        {
+          "name": "MA Series DLMS (AT)",
+          "variants": [
+            "MA309MH4"
+          ],
+          "regions": [
+            "AT"
+          ],
+          "protocols": [
+            {
+              "protocol": "serial",
+              "driver": "p1_meter",
+              "version": "2.0.3",
+              "ders": [
+                "meter"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "2400 baud, 8N1, HDLC/DLMS/COSEM, may require encryption key"
+        },
+        {
+          "name": "MA Series HAN",
+          "variants": [
+            "MA105H2E",
+            "MA304H3E",
+            "MA304H4",
+            "MA304T3",
+            "MA304T4"
+          ],
+          "regions": [
+            "NO"
+          ],
+          "protocols": [
+            {
+              "protocol": "serial",
+              "driver": "p1_hdlc",
+              "version": "2.0.2",
+              "ders": [
+                "meter"
+              ],
+              "control": false
+            },
+            {
+              "protocol": "serial",
+              "driver": "p1_meter",
+              "version": "2.0.3",
+              "ders": [
+                "meter"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "2400 baud, 8E1, HDLC/DLMS/COSEM"
+        }
+      ]
+    },
+    {
+      "name": "Kamstrup",
+      "model_families": [
+        {
+          "name": "Omnia",
+          "variants": [
+            "Omnia E-meter"
+          ],
+          "regions": [
+            "DK",
+            "SE"
+          ],
+          "protocols": [
+            {
+              "protocol": "serial",
+              "driver": "p1_meter",
+              "version": "2.0.3",
+              "ders": [
+                "meter"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "115200 baud, 8N1, DSMR v5.0.2"
+        },
+        {
+          "name": "Omnipower HAN",
+          "variants": [
+            684212,
+            684213,
+            685212,
+            685213,
+            686211,
+            "C65"
+          ],
+          "regions": [
+            "DK",
+            "NO",
+            "SE"
+          ],
+          "protocols": [
+            {
+              "protocol": "serial",
+              "driver": "p1_meter",
+              "version": "2.0.3",
+              "ders": [
+                "meter"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "2400 baud 8N1 (HAN/NVE) or 115200 8N1 (P1 adapter)"
+        }
+      ]
+    },
+    {
+      "name": "Keba",
+      "model_families": [
+        {
+          "name": "KeContact P30",
+          "variants": [
+            "P30 c-series",
+            "P30 x-series"
+          ],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "keba",
+              "version": "1.1.2",
+              "ders": [
+                "ev"
+              ],
+              "control": true
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Control written from KEBA's P30 Modbus TCP Programmers Guide V1.07; not yet confirmed on hardware. Needs c-series firmware 3.10.16 or x-series 1.11, DIP switch DSW1.3 ON and Modbus unit ID 255."
+        }
+      ]
+    },
+    {
+      "name": "Konja Power",
+      "model_families": [
+        {
+          "name": "MG series",
+          "variants": [
+            "MG-261"
+          ],
+          "regions": [
+            "EU"
+          ],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "konja-261-svk",
+              "version": "0.5.1",
+              "ders": [
+                "battery",
+                "meter"
+              ],
+              "control": true
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "C&I BESS via MG500 EMS Modbus TCP :1502; SvK FCR/FFR test driver on Blixt L1."
+        }
+      ]
+    },
+    {
+      "name": "Kostal",
+      "model_families": [
+        {
+          "name": "PIKO IQ",
+          "variants": [
+            "PIKO IQ 10.0",
+            "PIKO IQ 4.2",
+            "PIKO IQ 5.5",
+            "PIKO IQ 7.0",
+            "PIKO IQ 8.5"
+          ],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "kostal",
+              "version": "2.2.2",
+              "ders": [
+                "pv",
+                "battery",
+                "meter"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "SunSpec compliant, port 1502"
+        },
+        {
+          "name": "PIKO MP Plus",
+          "variants": [
+            "PIKO MP Plus 1.5",
+            "PIKO MP Plus 2.0",
+            "PIKO MP Plus 2.5",
+            "PIKO MP Plus 3.0",
+            "PIKO MP Plus 3.6",
+            "PIKO MP Plus 4.2",
+            "PIKO MP Plus 4.6",
+            "PIKO MP Plus 5.5"
+          ],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "kostal",
+              "version": "2.2.2",
+              "ders": [
+                "pv",
+                "battery",
+                "meter"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "SunSpec compliant, port 1502"
+        },
+        {
+          "name": "Plenticore BI",
+          "variants": [
+            "Plenticore BI 10.0",
+            "Plenticore BI 3.0",
+            "Plenticore BI 4.2",
+            "Plenticore BI 5.5",
+            "Plenticore BI 7.0",
+            "Plenticore BI 8.5"
+          ],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "kostal",
+              "version": "2.2.2",
+              "ders": [
+                "pv",
+                "battery",
+                "meter"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "SunSpec compliant, port 1502. From 2.2.0 the driver reports the battery's own maximum charge/discharge power limit (0x434/0x436) as available power; how often it refreshes is unconfirmed on hardware."
+        },
+        {
+          "name": "Plenticore Plus",
+          "variants": [
+            "Plenticore Plus 10.0",
+            "Plenticore Plus 3.0",
+            "Plenticore Plus 4.2",
+            "Plenticore Plus 5.5",
+            "Plenticore Plus 7.0",
+            "Plenticore Plus 8.5"
+          ],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "kostal",
+              "version": "2.2.2",
+              "ders": [
+                "pv",
+                "battery",
+                "meter"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "SunSpec compliant, port 1502. From 2.2.0 the driver reports the battery's own maximum charge/discharge power limit (0x434/0x436) as available power; how often it refreshes is unconfirmed on hardware."
+        }
+      ]
+    },
+    {
+      "name": "KSTAR",
+      "model_families": [
+        {
+          "name": "BluE-S Series",
+          "variants": [
+            "BluE-S-3K",
+            "BluE-S-5K",
+            "BluE-S-6K"
+          ],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "kstar",
+              "version": "1.3.2",
+              "ders": [
+                "pv",
+                "battery",
+                "meter"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Community driver, untested"
+        },
+        {
+          "name": "KSE (Hybrid)",
+          "variants": [
+            "KSE-10K",
+            "KSE-5K",
+            "KSE-8K"
+          ],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "kstar",
+              "version": "1.3.2",
+              "ders": [
+                "pv",
+                "battery",
+                "meter"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Community driver, untested"
+        }
+      ]
+    },
+    {
+      "name": "Landis+Gyr",
+      "model_families": [
+        {
+          "name": "E350",
+          "variants": [
+            "E350"
+          ],
+          "regions": [
+            "NO"
+          ],
+          "protocols": [
+            {
+              "protocol": "serial",
+              "driver": "p1_meter",
+              "version": "2.0.3",
+              "ders": [
+                "meter"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "2400 baud, 8N1, HAN/NVE, requires Embriq module"
+        },
+        {
+          "name": "E360",
+          "variants": [
+            "E360"
+          ],
+          "regions": [
+            "DK",
+            "SE"
+          ],
+          "protocols": [
+            {
+              "protocol": "serial",
+              "driver": "p1_meter",
+              "version": "2.0.3",
+              "ders": [
+                "meter"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "115200 baud, 8N1, DSMR v5.0.2"
+        },
+        {
+          "name": "E450",
+          "variants": [
+            "E450 S4",
+            "E450 S5"
+          ],
+          "regions": [
+            "AT",
+            "CH"
+          ],
+          "protocols": [
+            {
+              "protocol": "serial",
+              "driver": "p1_meter",
+              "version": "2.0.3",
+              "ders": [
+                "meter"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "2400 baud, 8E1, HDLC/DLMS/COSEM, may require encryption key"
+        }
+      ]
+    },
+    {
+      "name": "LK Systems",
+      "model_families": [
+        {
+          "name": "LK Arc",
+          "variants": [
+            "LK Arc gateway"
+          ],
+          "regions": [
+            "SE"
+          ],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "lk_arc",
+              "version": "0.1.1",
+              "ders": [
+                "heatpump"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "gateway software 0.53.0",
+          "notes": "Read-only underfloor heating telemetry over Modbus TCP: per-zone room temperature, humidity, setpoint, thermostat battery and signal, actuator state. Wire address is LK's listed register number minus one. Zones without a paired thermostat read all zeros and are skipped. Ran as a configured FTW driver for ten minutes on 2026-11-10, and in the owner's FTW heat shadow run on zone 1 from 2026-11-21 to 2026-12-02 (srcfl/ftw#2041)."
+        }
+      ]
+    },
+    {
+      "name": "Mennekes",
+      "model_families": [
+        {
+          "name": "AMTRON / AMEDIO with ECU charge controller",
+          "variants": [
+            "AMEDIO Professional",
+            "AMTRON Charge Control",
+            "AMTRON Professional"
+          ],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "mennekes",
+              "version": "1.1.2",
+              "ders": [
+                "ev"
+              ],
+              "control": true
+            }
+          ],
+          "firmware_versions": ">= 5.12",
+          "notes": "Control written from Mennekes' ECU Modbus TCP Server Specification rev 1.07; not yet confirmed on hardware. Turn on Modbus TCP Server in the charger's web interface."
+        },
+        {
+          "name": "AMTRON with HCC3 controller",
+          "variants": [
+            "AMTRON Premium",
+            "AMTRON Xtra"
+          ],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "mennekes",
+              "version": "1.1.2",
+              "ders": [
+                "ev"
+              ],
+              "control": true
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Control written from Mennekes' AMTRON Modbus description v1.031; not yet confirmed on hardware. The Modbus server is off in the Energy Manager and SCU operation modes. The charger keeps the last limit written, with no timeout: when Core stops or updates it writes 0 A, and the car waits until Core sends a new order, as with easee_cloud. Set phases: 1 for a single-phase installation."
+        }
+      ]
+    },
+    {
+      "name": "myenergi",
+      "model_families": [
+        {
+          "name": "zappi",
+          "variants": [
+            "zappi Wi-Fi",
+            "zappi v2"
+          ],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "http",
+              "driver": "myenergi_zappi",
+              "version": "0.2.0",
+              "ders": [
+                "ev"
+              ],
+              "control": true
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Through myenergi's cloud API with the hub serial and an API key from myaccount.myenergi.com; a zappi has no local API. Reads power, cable, charging, session energy and voltage. myenergi's API sets a charge mode, not a current, so FTW starts the zappi in Fast at its full current (max_a) and stops it, and hands Eco or Eco+ back on release. Give the loadpoint the steps 0 and max_a x 240 V x phases. A hub on a server other than s18.myenergi.net needs host: in the config. Written from pymyenergi and myenergi's support pages and tested with the Lua harness; not yet run against a zappi."
+        }
+      ]
+    },
+    {
+      "name": "MyUplink (NIBE, Bosch, Atlantic, Daikin, ...)",
+      "model_families": [
+        {
+          "name": "MyUplink Heat Pump (telemetry)",
+          "variants": [
+            "NIBE F1145",
+            "NIBE F730",
+            "NIBE F750",
+            "NIBE S1255"
+          ],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "http",
+              "driver": "myuplink",
+              "version": "1.2.5",
+              "ders": [
+                "heatpump"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Read-only heat-pump telemetry via MyUplink Cloud REST API v2: compressor power + hot-water/indoor/outdoor temperatures. Observe-only — no control. OAuth: authorization-code + refresh-token (connect in Settings → Devices)."
+        }
+      ]
+    },
+    {
+      "name": "NES",
+      "model_families": [
+        {
+          "name": "G5",
+          "variants": [
+            "G5 83335-X"
+          ],
+          "regions": [
+            "DK"
+          ],
+          "protocols": [
+            {
+              "protocol": "serial",
+              "driver": "p1_meter",
+              "version": "2.0.3",
+              "ders": [
+                "meter"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "115200 baud, 8N1, DSMR v5.0.2"
+        }
+      ]
+    },
+    {
+      "name": "NIBE",
+      "model_families": [
+        {
+          "name": "NIBE REST API S-series",
+          "variants": [
+            "NIBE S735"
+          ],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "http",
+              "driver": "nibe_local",
+              "version": "1.2.2",
+              "ders": [
+                "heatpump"
+              ],
+              "control": true
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "NIBE S-series heat-pump telemetry over the on-prem Local REST API (HTTPS + Basic auth, self-signed cert pinned via tls_pin_sha256). Emits compressor/used power, lifetime energy meters, and the full ~980-point register map. Read-only by default; opt-in write path feeds the pump's native Solar PV surplus input (2107/2109)."
+        }
+      ]
+    },
+    {
+      "name": "OpenEVSE",
+      "model_families": [
+        {
+          "name": "OpenEVSE WiFi",
+          "variants": [
+            "OpenEVSE WiFi"
+          ],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "http",
+              "driver": "openevse",
+              "version": "1.1.0",
+              "ders": [
+                "ev"
+              ],
+              "control": true
+            }
+          ],
+          "firmware_versions": "WiFi 4.1.9 and later",
+          "notes": "Control written from OpenEVSE's WiFi firmware API description (api.yml); not yet confirmed on hardware. Claims the current at the API priority with POST /claims; a claim below the minimum becomes disabled. Optional username and password for an admin password."
+        }
+      ]
+    },
+    {
+      "name": "Panasonic",
+      "model_families": [
+        {
+          "name": "Panasonic Aquarea (Heishamon)",
+          "variants": [
+            "WH-SXC09H3E8"
+          ],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "mqtt",
+              "driver": "heishamon",
+              "version": "0.9.0",
+              "ders": [
+                "heatpump"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Panasonic Aquarea H/J/K/L/M-series heat pump via Heishamon MQTT bridge. Metrics tested 2026-06-21. Read-only from 0.9.0; the heat curve offset control it once had was tested on this pump but is removed."
+        }
+      ]
+    },
+    {
+      "name": "Pixii",
+      "model_families": [
+        {
+          "name": "Pixii PowerShaper (PV + meter)",
+          "variants": [],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "mqtt",
+              "driver": "pixii_pv",
+              "version": "0.3.3",
+              "ders": [
+                "pv",
+                "meter"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Read-only Pixii telemetry: PV (external CTs) + grid meter (meter_w). Battery / SoC comes from the Modbus driver, not this one."
+        },
+        {
+          "name": "PowerShaper",
+          "variants": [
+            "PowerShaper 2.0"
+          ],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "pixii",
+              "version": "2.2.1",
+              "ders": [
+                "battery",
+                "meter"
+              ],
+              "control": true
+            }
+          ],
+          "firmware_versions": "",
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "name": "Remne Technologies",
+      "model_families": [
+        {
+          "name": "P1IB P1 Interface Bridge",
+          "variants": [
+            "rev F"
+          ],
+          "regions": [
+            "SE"
+          ],
+          "protocols": [
+            {
+              "protocol": "http",
+              "driver": "remne_p1ib",
+              "version": "0.1.1",
+              "ders": [
+                "meter"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "757b45d",
+          "notes": "Two units on Landis+Gyr E360 (LGF5E360) meters, DLMS Mode D, telegram every ~10 s. Read-only."
+        }
+      ]
+    },
+    {
+      "name": "Sagemcom",
+      "model_families": [
+        {
+          "name": "S/T211 P1",
+          "variants": [
+            "S211",
+            "T211"
+          ],
+          "regions": [
+            "SE"
+          ],
+          "protocols": [
+            {
+              "protocol": "serial",
+              "driver": "p1_meter",
+              "version": "2.0.3",
+              "ders": [
+                "meter"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "115200 baud, 8N1, DSMR v5.0.2"
+        },
+        {
+          "name": "T210-D/S210 DLMS",
+          "variants": [
+            "S210",
+            "T210-D"
+          ],
+          "regions": [
+            "AT"
+          ],
+          "protocols": [
+            {
+              "protocol": "serial",
+              "driver": "p1_meter",
+              "version": "2.0.3",
+              "ders": [
+                "meter"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "2400 baud, 8N1, HDLC/DLMS/COSEM, may require encryption key"
+        }
+      ]
+    },
+    {
+      "name": "SAJ",
+      "model_families": [
+        {
+          "name": "AS2 (Three-Phase String)",
+          "variants": [
+            "AS2-10K",
+            "AS2-3K",
+            "AS2-4K",
+            "AS2-5K",
+            "AS2-6K",
+            "AS2-8K"
+          ],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "saj",
+              "version": "1.4.1",
+              "ders": [
+                "pv",
+                "battery",
+                "meter"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "String sibling: the driver must not emit a battery. The BMS block is probed and then left alone if it reports no pack or never answers."
+        },
+        {
+          "name": "H2 (Three-Phase Hybrid)",
+          "variants": [
+            "H2-10K",
+            "H2-12K",
+            "H2-15K",
+            "H2-20K",
+            "H2-25K",
+            "H2-5K",
+            "H2-6K",
+            "H2-8K"
+          ],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "saj",
+              "version": "1.4.1",
+              "ders": [
+                "pv",
+                "battery",
+                "meter"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "H2-Protocol holding map (evcc saj-h2 / community HA integration). Telemetry only; not yet verified on a named FTW site. Control stays off until a held-zero command is proven."
+        },
+        {
+          "name": "HS2 (Single-Phase Hybrid)",
+          "variants": [
+            "HS2-3K",
+            "HS2-4K",
+            "HS2-5K",
+            "HS2-6K"
+          ],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "saj",
+              "version": "1.4.1",
+              "ders": [
+                "pv",
+                "battery",
+                "meter"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Same H2-Protocol map as the three-phase hybrid. Ampere.StoragePro / EKD-Solar is a rebadged HS2. Telemetry only."
+        },
+        {
+          "name": "eManager C1 Pro",
+          "variants": [
+            "eManager C1 Pro"
+          ],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "saj-emanager",
+              "version": "0.1.3",
+              "ders": [
+                "pv",
+                "battery",
+                "meter"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Site controller in front of 1..N CHS2/CH2 C&I hybrids. Modbus TCP only, port 502; the register sheet marks RTU as not supported. Telemetry only, decoded from the community eManager/SEC-C workbook. Not tested on hardware. First check is Castellum Örebro (3x CHS2 50 kW). Control 0x8400-0x8405 is documented and not written."
+        }
+      ]
+    },
+    {
+      "name": "Sanxing",
+      "model_families": [
+        {
+          "name": "S34U18",
+          "variants": [
+            "S34U18"
+          ],
+          "regions": [
+            "HU",
+            "SE"
+          ],
+          "protocols": [
+            {
+              "protocol": "serial",
+              "driver": "p1_meter",
+              "version": "2.0.3",
+              "ders": [
+                "meter"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "115200 baud, 8N1, DSMR v5.0.2 (SE) or EON payload (HU)"
+        }
+      ]
+    },
+    {
+      "name": "Schneider Electric",
+      "model_families": [
+        {
+          "name": "Renova Connected Thermostat 16 A",
+          "variants": [
+            "WDE011680"
+          ],
+          "regions": [
+            "SE"
+          ],
+          "protocols": [
+            {
+              "protocol": "http",
+              "driver": "wiser_heat",
+              "version": "0.1.0",
+              "ders": [
+                "heatpump"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "1.0.59",
+          "notes": "Read through the Wiser hub, on electric floor heating under tiles, in presets P8 (floor control) and P6 (room control with floor limit), on three thermostats with 10, 12 and 15 kOhm floor sensors. Room air temperature matched the thermostat display, and each floor sensor, set to its own type, read within 0.7 °C of an IR reading of the floor surface; one was seen held off by its floor limit (Output_Thermal_Limit) while its probe still read; room demand and output state followed the relay through a heat and cool-down cycle. The floor lower limit is decoded but was not configured. The thermostat measures no power; the power estimate is the owner's stated load times the room demand."
+        },
+        {
+          "name": "Wiser Hub R gen 2",
+          "variants": [
+            "WT704R1B30S4"
+          ],
+          "regions": [
+            "SE"
+          ],
+          "protocols": [
+            {
+              "protocol": "http",
+              "driver": "wiser_heat",
+              "version": "0.1.0",
+              "ders": [
+                "heatpump"
+              ],
+              "control": false
+            },
+            {
+              "protocol": "http",
+              "driver": "wiser_room",
+              "version": "0.1.0",
+              "ders": [
+                "heatpump"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "4.50.4",
+          "notes": "Read-only over the hub's local HTTPS API (SECRET header, self-signed certificate pinned via tls_pin_sha256). Tested with smoke alarms and three Renova CFMT 16 A floor thermostats; radiator valves (iTRV) and room stats are not seen on hardware. Schneider publishes no document for this local API, so there is no upstream_docs entry to watch; the driver names the community library it follows. Ran in FTW through POST /api/drivers/test, and in the owner's FTW heat shadow run from 2026-11-21 (srcfl/ftw#2041)."
+        },
+        {
+          "name": "iEM3xxx/PM5xxx",
+          "variants": [
+            "PM5100",
+            "PM5110",
+            "PM5300",
+            "PM5310",
+            "PM5330",
+            "PM5340",
+            "PM710",
+            "iEM3150",
+            "iEM3155",
+            "iEM3250",
+            "iEM3255",
+            "iEM3350",
+            "iEM3355"
+          ],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "schneider_meter",
+              "version": "1.0.6",
+              "ders": [
+                "meter"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Community driver, untested"
+        }
+      ]
+    },
+    {
+      "name": "Schrack",
+      "model_families": [
+        {
+          "name": "i-CHARGE CION",
+          "variants": [
+            "i-CHARGE CION Home",
+            "i-CHARGE CION Semipublic"
+          ],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "schrack_ev",
+              "version": "1.1.1",
+              "ders": [
+                "ev"
+              ],
+              "control": true
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Control written from Schrack's CION Home and Semipublic Modbus register table; not yet confirmed on hardware. Modbus RTU through a Modbus TCP gateway. No power reading. CION Pro not covered: use OCPP."
+        }
+      ]
+    },
+    {
+      "name": "Shelly",
+      "model_families": [
+        {
+          "name": "1PM Gen3",
+          "variants": [],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "http",
+              "driver": "shelly",
+              "version": "1.1.3",
+              "ders": [
+                "meter"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Single-channel relay with power metering"
+        },
+        {
+          "name": "2PM Gen3",
+          "variants": [],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "http",
+              "driver": "shelly",
+              "version": "1.1.3",
+              "ders": [
+                "meter"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Dual-channel relay with power metering"
+        },
+        {
+          "name": "3EM Gen3",
+          "variants": [
+            "3EM Gen3",
+            "3EM-63W Gen3"
+          ],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "http",
+              "driver": "shelly",
+              "version": "1.1.3",
+              "ders": [
+                "meter"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "3-phase energy meter, triphase and monophase profiles"
+        },
+        {
+          "name": "EM Gen3",
+          "variants": [
+            "EM Gen3 50A"
+          ],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "http",
+              "driver": "shelly",
+              "version": "1.1.3",
+              "ders": [
+                "meter"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Single-phase energy meter with contactor"
+        },
+        {
+          "name": "Mini PM Gen3",
+          "variants": [],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "http",
+              "driver": "shelly",
+              "version": "1.1.3",
+              "ders": [
+                "meter"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Compact power monitor, no relay (confirmed on real hardware)"
+        },
+        {
+          "name": "Plug S Gen3",
+          "variants": [],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "http",
+              "driver": "shelly",
+              "version": "1.1.3",
+              "ders": [
+                "meter"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Smart plug with energy metering"
+        },
+        {
+          "name": "Plus 1PM",
+          "variants": [],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "http",
+              "driver": "shelly",
+              "version": "1.1.3",
+              "ders": [
+                "meter"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Single-channel relay with power metering (Gen2)"
+        },
+        {
+          "name": "Plus 2PM",
+          "variants": [],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "http",
+              "driver": "shelly",
+              "version": "1.1.3",
+              "ders": [
+                "meter"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Dual-channel relay with power metering (Gen2)"
+        },
+        {
+          "name": "Plus Plug S",
+          "variants": [],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "http",
+              "driver": "shelly",
+              "version": "1.1.3",
+              "ders": [
+                "meter"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Smart plug with energy metering (Gen2)"
+        },
+        {
+          "name": "Pro 3EM",
+          "variants": [],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "http",
+              "driver": "shelly",
+              "version": "1.1.3",
+              "ders": [
+                "meter"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "3-phase energy meter with CT clamps, DIN rail (Gen2)"
+        },
+        {
+          "name": "Pro 4PM",
+          "variants": [],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "http",
+              "driver": "shelly",
+              "version": "1.1.3",
+              "ders": [
+                "meter"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "4-channel relay with power metering, DIN rail (Gen2)"
+        },
+        {
+          "name": "Pro EM-50",
+          "variants": [],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "http",
+              "driver": "shelly",
+              "version": "1.1.3",
+              "ders": [
+                "meter"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Single-phase energy meter, 2 channels, DIN rail (Gen2)"
+        }
+      ]
+    },
+    {
+      "name": "Siemens",
+      "model_families": [
+        {
+          "name": "PAC Series",
+          "variants": [
+            "PAC1020",
+            "PAC2200",
+            "PAC3200"
+          ],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "siemens_pac",
+              "version": "1.0.6",
+              "ders": [
+                "meter"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Community driver, untested"
+        }
+      ]
+    },
+    {
+      "name": "Sigenergy",
+      "model_families": [
+        {
+          "name": "Sigen Hybrid Single-Phase (3-6kW)",
+          "variants": [
+            "Sigen-Hybrid-3.0-SP",
+            "Sigen-Hybrid-3.6-SP",
+            "Sigen-Hybrid-4.0-SP",
+            "Sigen-Hybrid-4.6-SP",
+            "Sigen-Hybrid-5.0-SP",
+            "Sigen-Hybrid-6.0-SP"
+          ],
+          "regions": [
+            "EU",
+            "INT"
+          ],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "sigenergy",
+              "version": "1.2.1",
+              "ders": [
+                "battery",
+                "meter",
+                "pv"
+              ],
+              "control": true
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Single-phase hybrid inverter. From 1.2.0 the driver reports plant registers 30047/30049 (ESS available max charging/discharging power) as available power; how they follow the BMS is unconfirmed on hardware."
+        },
+        {
+          "name": "Sigen Hybrid Three-Phase (5-30kW)",
+          "variants": [
+            "Sigen-Hybrid-10.0-TP",
+            "Sigen-Hybrid-12.0-TP",
+            "Sigen-Hybrid-15.0-TP",
+            "Sigen-Hybrid-17.0-TP",
+            "Sigen-Hybrid-20.0-TP",
+            "Sigen-Hybrid-25.0-TP",
+            "Sigen-Hybrid-30.0-TP",
+            "Sigen-Hybrid-5.0-TP",
+            "Sigen-Hybrid-6.0-TP",
+            "Sigen-Hybrid-8.0-TP"
+          ],
+          "regions": [
+            "EU",
+            "INT"
+          ],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "sigenergy",
+              "version": "1.2.1",
+              "ders": [
+                "battery",
+                "meter",
+                "pv"
+              ],
+              "control": true
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Three-phase hybrid inverter. From 1.2.0 the driver reports plant registers 30047/30049 (ESS available max charging/discharging power) as available power; how they follow the BMS is unconfirmed on hardware."
+        },
+        {
+          "name": "SigenStor EC Single-Phase (3-12kW)",
+          "variants": [
+            "SigenStor-EC-10.0-SP",
+            "SigenStor-EC-12.0-SP",
+            "SigenStor-EC-3.0-SP",
+            "SigenStor-EC-3.6-SP",
+            "SigenStor-EC-4.0-SP",
+            "SigenStor-EC-4.6-SP",
+            "SigenStor-EC-5.0-SP",
+            "SigenStor-EC-6.0-SP",
+            "SigenStor-EC-8.0-SP"
+          ],
+          "regions": [
+            "EU",
+            "INT"
+          ],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "sigenergy",
+              "version": "1.2.1",
+              "ders": [
+                "battery",
+                "meter",
+                "pv"
+              ],
+              "control": true
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Single-phase hybrid inverter with ESS. From 1.2.0 the driver reports plant registers 30047/30049 (ESS available max charging/discharging power) as available power; how they follow the BMS is unconfirmed on hardware."
+        },
+        {
+          "name": "SigenStor EC Three-Phase (5-30kW)",
+          "variants": [
+            "SigenStor-EC-10.0-TP",
+            "SigenStor-EC-12.0-TP",
+            "SigenStor-EC-15.0-TP",
+            "SigenStor-EC-17.0-TP",
+            "SigenStor-EC-20.0-TP",
+            "SigenStor-EC-25.0-TP",
+            "SigenStor-EC-30.0-TP",
+            "SigenStor-EC-5.0-TP",
+            "SigenStor-EC-6.0-TP",
+            "SigenStor-EC-8.0-TP"
+          ],
+          "regions": [
+            "EU",
+            "INT"
+          ],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "sigenergy",
+              "version": "1.2.1",
+              "ders": [
+                "battery",
+                "meter",
+                "pv"
+              ],
+              "control": true
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Three-phase hybrid inverter with ESS, includes TPLV series. From 1.2.0 the driver reports plant registers 30047/30049 (ESS available max charging/discharging power) as available power; how they follow the BMS is unconfirmed on hardware."
+        }
+      ]
+    },
+    {
+      "name": "SMA",
+      "model_families": [
+        {
+          "name": "SMA Home Manager 2.0",
+          "variants": [],
+          "regions": [
+            "EU"
+          ],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "sma",
+              "version": "2.2.3",
+              "ders": [
+                "battery",
+                "meter",
+                "pv"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Energy meter / system manager"
+        },
+        {
+          "name": "SMA PV inverter (non-hybrid)",
+          "variants": [
+            "Sunny Tripower STP 50-40 (CORE1)",
+            "Sunny Tripower STP 50-41 (CORE2)"
+          ],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "sma_pv",
+              "version": "1.1.4",
+              "ders": [
+                "pv",
+                "meter"
+              ],
+              "control": true
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "SMA Sunny Tripower commercial string inverters (STP 50-40 / 50-41 / X-class) via Modbus TCP, with active-power curtailment over Modbus holding register 40915."
+        },
+        {
+          "name": "Sunny Boy",
+          "variants": [
+            "SB 3.0",
+            "SB 3.6",
+            "SB 4.0",
+            "SB 5.0",
+            "SB 6.0"
+          ],
+          "regions": [
+            "EU"
+          ],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "sma",
+              "version": "2.2.3",
+              "ders": [
+                "battery",
+                "meter",
+                "pv"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Single-phase string inverter"
+        },
+        {
+          "name": "Sunny Island",
+          "variants": [
+            "SI 4.4M",
+            "SI 6.0H",
+            "SI 8.0H"
+          ],
+          "regions": [
+            "EU"
+          ],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "sma",
+              "version": "2.2.3",
+              "ders": [
+                "battery",
+                "meter",
+                "pv"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Battery inverter (off-grid / hybrid)"
+        },
+        {
+          "name": "Sunny Tripower",
+          "variants": [
+            "STP 15000",
+            "STP 17000",
+            "STP 20000",
+            "STP 25000"
+          ],
+          "regions": [
+            "EU"
+          ],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "sma",
+              "version": "2.2.3",
+              "ders": [
+                "battery",
+                "meter",
+                "pv"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Three-phase string inverter (legacy)"
+        },
+        {
+          "name": "Sunny Tripower CORE1",
+          "variants": [
+            "STP 50-40",
+            "STP 50-41"
+          ],
+          "regions": [
+            "EU",
+            "INT"
+          ],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "sma",
+              "version": "2.2.3",
+              "ders": [
+                "battery",
+                "meter",
+                "pv"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Commercial three-phase string inverter"
+        },
+        {
+          "name": "Sunny Tripower CORE2",
+          "variants": [
+            "STP 110-60"
+          ],
+          "regions": [
+            "EU",
+            "INT"
+          ],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "sma",
+              "version": "2.2.3",
+              "ders": [
+                "battery",
+                "meter",
+                "pv"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Large commercial three-phase string inverter"
+        },
+        {
+          "name": "Sunny Tripower X",
+          "variants": [
+            "STP-X-12",
+            "STP-X-15",
+            "STP-X-20",
+            "STP-X-25"
+          ],
+          "regions": [
+            "EU"
+          ],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "sma",
+              "version": "2.2.3",
+              "ders": [
+                "battery",
+                "meter",
+                "pv"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Latest three-phase hybrid platform"
+        }
+      ]
+    },
+    {
+      "name": "Socomec",
+      "model_families": [
+        {
+          "name": "Diris / countis",
+          "variants": [
+            "Diris A-10",
+            "Diris A-20",
+            "Diris A-40",
+            "countis P44"
+          ],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "socomec",
+              "version": "1.0.5",
+              "ders": [
+                "meter"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Community driver, untested"
+        }
+      ]
+    },
+    {
+      "name": "Sofar Solar",
+      "model_families": [
+        {
+          "name": "HYD Series (Three-Phase Hybrid)",
+          "variants": [
+            "HYD10K-TL-3PH",
+            "HYD15K-TL-3PH",
+            "HYD20K-TL-3PH",
+            "HYD5K-TL-3PH",
+            "HYD6K-TL-3PH",
+            "HYD8K-TL-3PH"
+          ],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "sofar",
+              "version": "2.2.1",
+              "ders": [
+                "pv",
+                "battery",
+                "meter"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Community driver, untested"
+        },
+        {
+          "name": "HYD-ES (Single-Phase Hybrid)",
+          "variants": [
+            "HYD3K-ES",
+            "HYD4K-ES",
+            "HYD5K-ES",
+            "HYD6K-ES"
+          ],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "sofar",
+              "version": "2.2.1",
+              "ders": [
+                "pv",
+                "battery",
+                "meter"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Community driver, untested"
+        },
+        {
+          "name": "ME Series (Single-Phase Hybrid)",
+          "variants": [
+            "ME3000SP"
+          ],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "sofar",
+              "version": "2.2.1",
+              "ders": [
+                "pv",
+                "battery",
+                "meter"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Community driver, untested"
+        }
+      ]
+    },
+    {
+      "name": "SolarEdge",
+      "model_families": [
+        {
+          "name": "SE Series (Single-Phase)",
+          "variants": [
+            "SE2200H",
+            "SE3000H",
+            "SE3500H",
+            "SE4000H",
+            "SE5000H",
+            "SE6000H"
+          ],
+          "regions": [
+            "EU"
+          ],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "solaredge",
+              "version": "2.1.2",
+              "ders": [
+                "meter",
+                "pv"
+              ],
+              "control": true
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Single-phase string inverters, port 1502"
+        },
+        {
+          "name": "SE Series (Three-Phase)",
+          "variants": [
+            "SE10K",
+            "SE12.5K",
+            "SE15K",
+            "SE16K",
+            "SE17K",
+            "SE25K",
+            "SE27.6K",
+            "SE33.3K",
+            "SE5K",
+            "SE7K",
+            "SE8K",
+            "SE9K"
+          ],
+          "regions": [
+            "EU",
+            "INT"
+          ],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "solaredge",
+              "version": "2.1.2",
+              "ders": [
+                "meter",
+                "pv"
+              ],
+              "control": true
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Three-phase string inverters, port 1502"
+        },
+        {
+          "name": "SolarEdge Home",
+          "variants": [
+            "SE3000H",
+            "SE3680H",
+            "SE4000H",
+            "SE5000H",
+            "SE6000H"
+          ],
+          "regions": [
+            "EU"
+          ],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "solaredge",
+              "version": "2.1.2",
+              "ders": [
+                "meter",
+                "pv"
+              ],
+              "control": true
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Residential single-phase series"
+        },
+        {
+          "name": "SolarEdge inverter (PV only)",
+          "variants": [
+            "HD-Wave",
+            "StorEdge"
+          ],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "solaredge_pv",
+              "version": "1.2.5",
+              "ders": [
+                "pv"
+              ],
+              "control": true
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "SolarEdge HD-Wave / StorEdge PV-only via Modbus TCP (SunSpec) with PV active-power-limit curtail."
+        },
+        {
+          "name": "SolarEdge legacy (K-series with display)",
+          "variants": [
+            "SE17K (display",
+            "legacy firmware)"
+          ],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "solaredge_legacy",
+              "version": "0.3.5",
+              "ders": [
+                "pv"
+              ],
+              "control": true
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "SolarEdge K-series (SE7K / SE10K / SE17K / SE25K) PV inverter via Modbus TCP — reads use FC 0x03 holding; curtail writes use FC 0x10 multi-holding on the same Advanced Power Control registers (0xF000/0xF001) as HD-Wave."
+        },
+        {
+          "name": "StorEdge",
+          "variants": [
+            "SE10000H-US",
+            "SE3680H",
+            "SE5000H-RWSEZ",
+            "SE7600H-US"
+          ],
+          "regions": [
+            "EU",
+            "US"
+          ],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "solaredge",
+              "version": "2.1.2",
+              "ders": [
+                "meter",
+                "pv"
+              ],
+              "control": true
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Hybrid inverters with battery support"
+        }
+      ]
+    },
+    {
+      "name": "SolaX",
+      "model_families": [
+        {
+          "name": "X1 Hybrid G4",
+          "variants": [
+            "X1-3.0",
+            "X1-3.7",
+            "X1-5.0",
+            "X1-6.0"
+          ],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "solax",
+              "version": "1.2.2",
+              "ders": [
+                "pv",
+                "battery",
+                "meter"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Community driver, untested"
+        },
+        {
+          "name": "X3 Hybrid G4",
+          "variants": [
+            "X3-10.0",
+            "X3-12.0",
+            "X3-15.0",
+            "X3-5.0",
+            "X3-6.0",
+            "X3-8.0"
+          ],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "solax",
+              "version": "1.2.2",
+              "ders": [
+                "pv",
+                "battery",
+                "meter"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Community driver, untested"
+        },
+        {
+          "name": "X3 Hybrid G4 PRO",
+          "variants": [
+            "X3-PRO-10.0",
+            "X3-PRO-15.0",
+            "X3-PRO-20.0"
+          ],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "solax",
+              "version": "1.2.2",
+              "ders": [
+                "pv",
+                "battery",
+                "meter"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Community driver, untested"
+        },
+        {
+          "name": "X3 MIC/PRO G2 (String)",
+          "variants": [
+            "X3-MIC-4.0",
+            "X3-MIC-5.0",
+            "X3-MIC-6.0",
+            "X3-MIC-8.0"
+          ],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "solax",
+              "version": "1.2.2",
+              "ders": [
+                "pv",
+                "battery",
+                "meter"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Community driver, untested"
+        }
+      ]
+    },
+    {
+      "name": "Solinteg",
+      "model_families": [
+        {
+          "name": "M2HS Gen2 Single-Phase",
+          "variants": [
+            "M2HS-3.6K-30",
+            "M2HS-3K-30",
+            "M2HS-4.2K-30",
+            "M2HS-4.6K-30",
+            "M2HS-5K-30",
+            "M2HS-6K-30"
+          ],
+          "regions": [
+            "EU",
+            "INT"
+          ],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "solinteg",
+              "version": "1.2.1",
+              "ders": [
+                "battery",
+                "meter",
+                "pv"
+              ],
+              "control": true
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Gen2 single-phase hybrid inverter"
+        },
+        {
+          "name": "M2HT Gen2 Three-Phase (25-50kW)",
+          "variants": [
+            "M2HT-25-50K",
+            "M2HT-25K-150",
+            "M2HT-29.9K-150",
+            "M2HT-30K-150",
+            "M2HT-40K-150",
+            "M2HT-50K-150"
+          ],
+          "regions": [
+            "EU",
+            "INT"
+          ],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "solinteg",
+              "version": "1.2.1",
+              "ders": [
+                "battery",
+                "meter",
+                "pv"
+              ],
+              "control": true
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Gen2 three-phase hybrid, 4 MPPT inputs"
+        },
+        {
+          "name": "MHS Gen1 Single-Phase",
+          "variants": [
+            "MHS-3.6K-30",
+            "MHS-3K-30",
+            "MHS-4.2K-30",
+            "MHS-5K-30",
+            "MHS-6K-30",
+            "MHS-7K-30",
+            "MHS-8K-30"
+          ],
+          "regions": [
+            "EU",
+            "INT"
+          ],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "solinteg",
+              "version": "1.2.1",
+              "ders": [
+                "battery",
+                "meter",
+                "pv"
+              ],
+              "control": true
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Gen1 single-phase hybrid inverter"
+        },
+        {
+          "name": "MHT Gen1 Three-Phase 2-MPPT (4-20kW)",
+          "variants": [
+            "MHT-10K-25",
+            "MHT-10K-40",
+            "MHT-12K-25",
+            "MHT-12K-40",
+            "MHT-15K-40",
+            "MHT-20K-40",
+            "MHT-4K-25",
+            "MHT-5K-25",
+            "MHT-6K-25",
+            "MHT-8K-25"
+          ],
+          "regions": [
+            "EU",
+            "INT"
+          ],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "solinteg",
+              "version": "1.2.1",
+              "ders": [
+                "battery",
+                "meter",
+                "pv"
+              ],
+              "control": true
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Gen1 three-phase hybrid, 2 MPPT inputs"
+        },
+        {
+          "name": "MHT Gen1 Three-Phase 4-MPPT (25-50kW)",
+          "variants": [
+            "MHT-25K-100",
+            "MHT-30K-100",
+            "MHT-36K-100",
+            "MHT-40K-100",
+            "MHT-40K-100-P",
+            "MHT-50K-100",
+            "MHT-50K-100-P"
+          ],
+          "regions": [
+            "EU",
+            "INT"
+          ],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "solinteg",
+              "version": "1.2.1",
+              "ders": [
+                "battery",
+                "meter",
+                "pv"
+              ],
+              "control": true
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Gen1 three-phase hybrid, 4 MPPT inputs, PV3/PV4 support"
+        }
+      ]
+    },
+    {
+      "name": "Solis",
+      "model_families": [
+        {
+          "name": "S5-GR3P (Three-Phase String)",
+          "variants": [
+            "S5-GR3P10K",
+            "S5-GR3P5K",
+            "S5-GR3P6K",
+            "S5-GR3P8K"
+          ],
+          "regions": [
+            "EU"
+          ],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "solis",
+              "version": "2.3.0",
+              "ders": [
+                "battery",
+                "meter",
+                "pv"
+              ],
+              "control": true
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Three-phase string inverter (PV only)"
+        },
+        {
+          "name": "S6-EH1P (Single-Phase Hybrid)",
+          "variants": [
+            "S6-EH1P3.6K",
+            "S6-EH1P3K",
+            "S6-EH1P4.6K",
+            "S6-EH1P5K",
+            "S6-EH1P6K"
+          ],
+          "regions": [
+            "EU"
+          ],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "solis",
+              "version": "2.3.0",
+              "ders": [
+                "battery",
+                "meter",
+                "pv"
+              ],
+              "control": true
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Single-phase hybrid inverter"
+        },
+        {
+          "name": "S6-EH3P (Three-Phase Hybrid)",
+          "variants": [
+            "S6-EH3P10K",
+            "S6-EH3P12K",
+            "S6-EH3P15K",
+            "S6-EH3P6K",
+            "S6-EH3P8K"
+          ],
+          "regions": [
+            "EU"
+          ],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "solis",
+              "version": "2.3.0",
+              "ders": [
+                "battery",
+                "meter",
+                "pv"
+              ],
+              "control": true
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Three-phase hybrid, tested"
+        },
+        {
+          "name": "S6-GC3P 50-125K",
+          "variants": [
+            "S6-GC3P100K",
+            "S6-GC3P125K",
+            "S6-GC3P50K"
+          ],
+          "regions": [
+            "EU"
+          ],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "50-125k-svk-ac-slew",
+              "version": "0.3.1",
+              "ders": [
+                "battery"
+              ],
+              "control": true
+            },
+            {
+              "protocol": "modbus",
+              "driver": "50-125k-svk-slew",
+              "version": "0.2.1",
+              "ders": [
+                "battery"
+              ],
+              "control": true
+            },
+            {
+              "protocol": "modbus",
+              "driver": "50-125k-svk",
+              "version": "0.3.1",
+              "ders": [
+                "battery"
+              ],
+              "control": true
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "AC-stage variant (44284/85) of 50-125k-svk-slew; PV shares the AC stage."
+        },
+        {
+          "name": "S6-GR3P (Three-Phase String)",
+          "variants": [
+            "S6-GR3P10K",
+            "S6-GR3P5K",
+            "S6-GR3P6K",
+            "S6-GR3P8K"
+          ],
+          "regions": [
+            "EU"
+          ],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "solis",
+              "version": "2.3.0",
+              "ders": [
+                "battery",
+                "meter",
+                "pv"
+              ],
+              "control": true
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Next-gen three-phase string inverter"
+        },
+        {
+          "name": "Solis C&I (Commercial)",
+          "variants": [
+            "Solis-100K-5G",
+            "Solis-110K-5G",
+            "Solis-80K-5G"
+          ],
+          "regions": [
+            "EU",
+            "INT"
+          ],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "solis",
+              "version": "2.3.0",
+              "ders": [
+                "battery",
+                "meter",
+                "pv"
+              ],
+              "control": true
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Commercial/industrial inverter"
+        }
+      ]
+    },
+    {
+      "name": "sonnen",
+      "model_families": [
+        {
+          "name": "sonnenBatterie",
+          "variants": [
+            "sonnenBatterie 10 performance",
+            "sonnenBatterie FlexStack",
+            "sonnenBatterie eco 8.0"
+          ],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "http",
+              "driver": "sonnen",
+              "version": "2.1.0",
+              "ders": [
+                "battery",
+                "meter"
+              ],
+              "control": true
+            }
+          ],
+          "firmware_versions": "1.40.5",
+          "notes": "Battery sign and manual-mode setpoints measured on one unit (software 1.40.5). Control is not yet HIL-accepted."
+        }
+      ]
+    },
+    {
+      "name": "Sourceful",
+      "model_families": [
+        {
+          "name": "Sourceful Zap",
+          "variants": [
+            "Sourceful Zap (ESP32-C3 controller firmware)"
+          ],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "http",
+              "driver": "zap",
+              "version": "3.2.1",
+              "ders": [
+                "meter",
+                "pv",
+                "battery"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "P1/HAN site meter from a Sourceful Zap. PV and battery telemetry from devices on Zap are opt-in (read_pv / read_battery) and read-only. Prefer a native FTW driver; use Zap as the reader only when it already owns the bus."
+        }
+      ]
+    },
+    {
+      "name": "Sungrow",
+      "model_families": [
+        {
+          "name": "SG-CX (Three-Phase Commercial)",
+          "variants": [
+            "SG25CX",
+            "SG30CX",
+            "SG33CX",
+            "SG36CX",
+            "SG40CX",
+            "SG50CX"
+          ],
+          "regions": [
+            "EU",
+            "INT"
+          ],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "sungrow",
+              "version": "1.7.3",
+              "ders": [
+                "battery",
+                "meter",
+                "pv"
+              ],
+              "control": true
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Commercial/industrial three-phase string inverter. Needs 1.5.3: 1.2.1 stopped polling the SH battery registers this family does not answer, and 1.5.3 refuses a battery dispatch instead of writing them. A zero-watt command is still written on every family from 1.5.4 -- it is the release, and on a model without the registers it fails harmlessly."
+        },
+        {
+          "name": "SG-RT (Three-Phase String)",
+          "variants": [
+            "SG10RT",
+            "SG12RT",
+            "SG15RT",
+            "SG17RT",
+            "SG20RT",
+            "SG25RT",
+            "SG5.0RT",
+            "SG6.0RT",
+            "SG7.0RT",
+            "SG8.0RT"
+          ],
+          "regions": [
+            "EU"
+          ],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "sungrow",
+              "version": "1.7.3",
+              "ders": [
+                "battery",
+                "meter",
+                "pv"
+              ],
+              "control": true
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Three-phase string inverter, PV + meter only (no battery). Needs 1.5.3: 1.2.1 stopped polling the SH battery registers this family does not answer, and 1.5.3 refuses a battery dispatch instead of writing them. A zero-watt command is still written on every family from 1.5.4 -- it is the release, and on a model without the registers it fails harmlessly."
+        },
+        {
+          "name": "SH-RS (Single-Phase Hybrid)",
+          "variants": [
+            "SH3.0RS",
+            "SH3.6RS",
+            "SH4.0RS",
+            "SH5.0RS",
+            "SH6.0RS"
+          ],
+          "regions": [
+            "EU"
+          ],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "sungrow",
+              "version": "1.7.3",
+              "ders": [
+                "battery",
+                "meter",
+                "pv"
+              ],
+              "control": true
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Single-phase hybrid inverter. From 1.7.0 the driver reports the BMS's max charge and discharge current (documented 5635/5636) as available power; whether these follow the BMS live is unconfirmed on hardware."
+        },
+        {
+          "name": "SH-RT (Three-Phase Hybrid)",
+          "variants": [
+            "SH10RT",
+            "SH5.0RT",
+            "SH6.0RT",
+            "SH8.0RT"
+          ],
+          "regions": [
+            "EU"
+          ],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "sungrow",
+              "version": "1.7.3",
+              "ders": [
+                "battery",
+                "meter",
+                "pv"
+              ],
+              "control": true
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Three-phase hybrid inverter, tested. From 1.7.0 the driver reports the BMS's max charge and discharge current (documented 5635/5636) as available power; whether these follow the BMS live is unconfirmed on hardware."
+        },
+        {
+          "name": "SH-T (Three-Phase Hybrid High-Power)",
+          "variants": [
+            "SH10RT",
+            "SH15T",
+            "SH20T",
+            "SH25T",
+            "SH8.0RT"
+          ],
+          "regions": [
+            "EU"
+          ],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "sungrow",
+              "version": "1.7.3",
+              "ders": [
+                "battery",
+                "meter",
+                "pv"
+              ],
+              "control": true
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "High-power three-phase hybrid. From 1.7.0 the driver reports the BMS's max charge and discharge current (documented 5635/5636) as available power; whether these follow the BMS live is unconfirmed on hardware."
+        }
+      ]
+    },
+    {
+      "name": "Tesla",
+      "model_families": [
+        {
+          "name": "Tesla Vehicle (BLE Proxy)",
+          "variants": [
+            "Model 3",
+            "Model Y"
+          ],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "http",
+              "driver": "tesla_vehicle",
+              "version": "0.4.0",
+              "ders": [
+                "vehicle"
+              ],
+              "control": true
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Vehicle SoC and charge limit via a local BLE proxy. Telemetry recovery needs a host with unix_ms and reserve_vehicle_wake. No hardware recovery test yet."
+        },
+        {
+          "name": "Tesla Vehicle (Fleet API)",
+          "variants": [
+            "Model 3",
+            "Model Y"
+          ],
+          "regions": [
+            "CN",
+            "EU",
+            "NA"
+          ],
+          "protocols": [
+            {
+              "protocol": "http",
+              "driver": "tesla_cloud",
+              "version": "0.2.1",
+              "ders": [
+                "vehicle"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Read-only. FTW reads the car's charge level, charge limit, charging state and charge cable from the official Tesla Fleet API. FTW cannot control the car through it: Tesla accepts a command only when it is signed with a key paired to the car, and this driver cannot sign. Use tesla_vehicle (BLE proxy) to start the car's charge, or a charger FTW can control. Grant the optional vehicle_location scope to report the car's distance from the site; the coordinates stay in the driver. Does not wake the car. Not yet run against a car."
+        },
+        {
+          "name": "Tesla Vehicle (Fleet API, signed commands)",
+          "variants": [
+            "Model 3",
+            "Model Y"
+          ],
+          "regions": [
+            "CN",
+            "EU",
+            "NA"
+          ],
+          "protocols": [
+            {
+              "protocol": "http",
+              "driver": "tesla_fleet",
+              "version": "0.1.0",
+              "ders": [
+                "vehicle"
+              ],
+              "control": true
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Reads like tesla_cloud and sends charge_start, charge_stop, set_charging_amps and set_charge_limit, signed by Tesla's vehicle-command proxy that the owner runs on the same machine (command_url). Needs the vehicle_charging_cmds scope and the app's virtual key in the car. Wakes go through the host's wake budget. Not yet run against a car."
+        },
+        {
+          "name": "Tesla Vehicle (TeslaMate)",
+          "variants": [
+            "Model 3",
+            "Model Y"
+          ],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "mqtt",
+              "driver": "teslamate_vehicle",
+              "version": "0.2.2",
+              "ders": [
+                "vehicle"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Read-only. FTW reads the car's charge level, charge limit, charging state, charge cable and place from TeslaMate over MQTT. FTW cannot control the car through it: TeslaMate only logs data and takes no commands. Use tesla_vehicle (BLE proxy) to start the car's charge, or a charger FTW can control. Set geofence to this site's TeslaMate geofence for the place. Does not wake the car. Not yet run against a car."
+        },
+        {
+          "name": "Tesla Wall Connector",
+          "variants": [
+            "Wall Connector Gen 3"
+          ],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "http",
+              "driver": "tesla_wall_connector",
+              "version": "0.2.0",
+              "ders": [
+                "ev"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Read-only. FTW reads power, current and session energy from the charger on your network, with no cloud account. FTW cannot control it: Tesla offers no way for another system to set its current or start and stop it. Its own current control is an installer setting fed by a Tesla energy meter. Control goes through the car (tesla_vehicle) or a charger FTW can control, such as one on OCPP."
+        }
+      ]
+    },
+    {
+      "name": "Tibber",
+      "model_families": [
+        {
+          "name": "Tibber Pulse",
+          "variants": [
+            "Pulse HAN",
+            "Pulse IR",
+            "Pulse P1"
+          ],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "http",
+              "driver": "tibber",
+              "version": "1.1.3",
+              "ders": [
+                "meter"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Tibber Pulse grid meter via GraphQL-transport-ws liveMeasurement stream."
+        }
+      ]
+    },
+    {
+      "name": "Various (Austrian)",
+      "model_families": [
+        {
+          "name": "Austrian Smart Meter",
+          "variants": [],
+          "regions": [
+            "AT",
+            "CH",
+            "LU"
+          ],
+          "protocols": [
+            {
+              "protocol": "serial",
+              "driver": "p1_encrypted",
+              "version": "2.0.2",
+              "ders": [
+                "meter"
+              ],
+              "control": false
+            },
+            {
+              "protocol": "serial",
+              "driver": "p1_meter",
+              "version": "2.0.3",
+              "ders": [
+                "meter"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "HDLC/DLMS/COSEM, AES-GCM encrypted"
+        }
+      ]
+    },
+    {
+      "name": "Various (Belgian)",
+      "model_families": [
+        {
+          "name": "Belgian e-MUCS/SMR5",
+          "variants": [],
+          "regions": [
+            "BE"
+          ],
+          "protocols": [
+            {
+              "protocol": "serial",
+              "driver": "p1_encrypted",
+              "version": "2.0.2",
+              "ders": [
+                "meter"
+              ],
+              "control": false
+            },
+            {
+              "protocol": "serial",
+              "driver": "p1_meter",
+              "version": "2.0.3",
+              "ders": [
+                "meter"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "DSMR v5 + Belgian extensions, AES-GCM encrypted, requires keys from DSO"
+        }
+      ]
+    },
+    {
+      "name": "Various (DSMR)",
+      "model_families": [
+        {
+          "name": "DSMR v2.2",
+          "variants": [],
+          "regions": [
+            "NL"
+          ],
+          "protocols": [
+            {
+              "protocol": "serial",
+              "driver": "p1_meter",
+              "version": "2.0.3",
+              "ders": [
+                "meter"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "9600 baud, 7E1, Dutch legacy meters"
+        },
+        {
+          "name": "DSMR v2.2/v4/v5",
+          "variants": [],
+          "regions": [
+            "BE",
+            "DK",
+            "NL",
+            "SE"
+          ],
+          "protocols": [
+            {
+              "protocol": "serial",
+              "driver": "p1_dsmr",
+              "version": "2.0.2",
+              "ders": [
+                "meter"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "IEC 62056-21 ASCII telegrams, 115200 8N1 (v5) or 9600 7E1 (v2.2)"
+        },
+        {
+          "name": "DSMR v4.x",
+          "variants": [],
+          "regions": [
+            "NL"
+          ],
+          "protocols": [
+            {
+              "protocol": "serial",
+              "driver": "p1_meter",
+              "version": "2.0.3",
+              "ders": [
+                "meter"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "115200 baud, 8N1, Dutch smart meters"
+        },
+        {
+          "name": "DSMR v5.0",
+          "variants": [],
+          "regions": [
+            "BE",
+            "DK",
+            "NL",
+            "SE"
+          ],
+          "protocols": [
+            {
+              "protocol": "serial",
+              "driver": "p1_meter",
+              "version": "2.0.3",
+              "ders": [
+                "meter"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "115200 baud, 8N1, current standard"
+        }
+      ]
+    },
+    {
+      "name": "VARTA",
+      "model_families": [
+        {
+          "name": "element",
+          "variants": [
+            "element 12",
+            "element 15",
+            "element 18",
+            "element 6",
+            "element 9"
+          ],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "varta",
+              "version": "1.1.4",
+              "ders": [
+                "battery",
+                "meter"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Community driver, untested"
+        },
+        {
+          "name": "link",
+          "variants": [
+            "link 30",
+            "link 40",
+            "link 50",
+            "link 60"
+          ],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "varta",
+              "version": "1.1.4",
+              "ders": [
+                "battery",
+                "meter"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Community driver, untested"
+        },
+        {
+          "name": "pulse neo",
+          "variants": [
+            "pulse neo 3",
+            "pulse neo 6",
+            "pulse neo 9"
+          ],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "varta",
+              "version": "1.1.4",
+              "ders": [
+                "battery",
+                "meter"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Community driver, untested"
+        }
+      ]
+    },
+    {
+      "name": "Victron Energy",
+      "model_families": [
+        {
+          "name": "GX Devices",
+          "variants": [
+            "Cerbo GX",
+            "Ekrano GX",
+            "Venus GX"
+          ],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "victron",
+              "version": "2.2.3",
+              "ders": [
+                "pv",
+                "battery",
+                "meter"
+              ],
+              "control": false
+            },
+            {
+              "protocol": "mqtt",
+              "driver": "victron_mqtt",
+              "version": "1.2.1",
+              "ders": [
+                "pv",
+                "battery",
+                "meter"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Requires Venus OS with Modbus TCP enabled on GX device"
+        },
+        {
+          "name": "MultiPlus-II",
+          "variants": [
+            "MultiPlus-II 10000",
+            "MultiPlus-II 15000",
+            "MultiPlus-II 3000",
+            "MultiPlus-II 5000",
+            "MultiPlus-II 8000"
+          ],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "victron",
+              "version": "2.2.3",
+              "ders": [
+                "pv",
+                "battery",
+                "meter"
+              ],
+              "control": false
+            },
+            {
+              "protocol": "mqtt",
+              "driver": "victron_mqtt",
+              "version": "1.2.1",
+              "ders": [
+                "pv",
+                "battery",
+                "meter"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Requires Venus OS with Modbus TCP enabled on GX device"
+        },
+        {
+          "name": "Quattro-II",
+          "variants": [
+            "Quattro-II 10000",
+            "Quattro-II 15000",
+            "Quattro-II 5000",
+            "Quattro-II 8000"
+          ],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "victron",
+              "version": "2.2.3",
+              "ders": [
+                "pv",
+                "battery",
+                "meter"
+              ],
+              "control": false
+            },
+            {
+              "protocol": "mqtt",
+              "driver": "victron_mqtt",
+              "version": "1.2.1",
+              "ders": [
+                "pv",
+                "battery",
+                "meter"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Requires Venus OS with Modbus TCP enabled on GX device"
+        },
+        {
+          "name": "SmartShunt",
+          "variants": [
+            "BMV-712",
+            "SmartShunt 500A"
+          ],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "victron",
+              "version": "2.2.3",
+              "ders": [
+                "pv",
+                "battery",
+                "meter"
+              ],
+              "control": false
+            },
+            {
+              "protocol": "mqtt",
+              "driver": "victron_mqtt",
+              "version": "1.2.1",
+              "ders": [
+                "pv",
+                "battery",
+                "meter"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Requires Venus OS with Modbus TCP enabled on GX device"
+        },
+        {
+          "name": "SmartSolar MPPT",
+          "variants": [
+            "SmartSolar MPPT 100/20",
+            "SmartSolar MPPT 150/35",
+            "SmartSolar MPPT 250/100",
+            "SmartSolar MPPT 250/60",
+            "SmartSolar MPPT 250/85",
+            "SmartSolar MPPT 75/10"
+          ],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "victron",
+              "version": "2.2.3",
+              "ders": [
+                "pv",
+                "battery",
+                "meter"
+              ],
+              "control": false
+            },
+            {
+              "protocol": "mqtt",
+              "driver": "victron_mqtt",
+              "version": "1.2.1",
+              "ders": [
+                "pv",
+                "battery",
+                "meter"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Requires Venus OS with Modbus TCP enabled on GX device"
+        }
+      ]
+    },
+    {
+      "name": "Volkswagen Group",
+      "model_families": [
+        {
+          "name": "VAG Vehicle (EU Data Act)",
+          "variants": [
+            "Enyaq",
+            "ID.3",
+            "ID.4",
+            "Q4 e-tron"
+          ],
+          "regions": [
+            "EU"
+          ],
+          "protocols": [
+            {
+              "protocol": "http",
+              "driver": "vag_vehicle",
+              "version": "0.3.1",
+              "ders": [
+                "vehicle"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Read-only SoC and charge state from the VW Group EU Data Act portal. We Connect third-party APIs are blocked. Owner must enable a continuous 15-minute All Data request. The driver signs in with the account email and password and renews the session itself on an FTW Core with host.http_request; an older host needs a pasted portal session cookie. Not live BMS; charging does not need this cloud. Porsche is not on this portal. Sign-in follows evcc and is tested against a scripted portal, not yet against the live portal or a car."
+        }
+      ]
+    },
+    {
+      "name": "Wallbox",
+      "model_families": [
+        {
+          "name": "Commander/Pulsar",
+          "variants": [
+            "Commander 2",
+            "Pulsar Plus"
+          ],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "wallbox",
+              "version": "1.1.1",
+              "ders": [
+                "ev"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Cannot control: we found no documented local Modbus interface for these chargers. The power and energy this driver reports come from an unverified register map. Use FTW's built-in OCPP central system (Wallbox supports OCPP 1.6J) to read and control them."
+        }
+      ]
+    },
+    {
+      "name": "Zaptec",
+      "model_families": [
+        {
+          "name": "Zaptec Cloud",
+          "variants": [
+            "Go",
+            "Go 2",
+            "Pro"
+          ],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "http",
+              "driver": "zaptec_cloud",
+              "version": "0.3.0",
+              "ders": [
+                "ev"
+              ],
+              "control": true
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Zaptec Go / Go 2 / Pro via Zaptec Cloud REST API. Email + password; optional charger serial. Control written from Zaptec's API docs; not yet confirmed on hardware."
+        }
+      ]
+    },
+    {
+      "name": "Zuidwijk",
+      "model_families": [
+        {
+          "name": "Zuidwijk P1 Reader Ethernet",
+          "variants": [
+            "Iskra ME382",
+            "Kaifa MA105/MA304",
+            "Sagemcom T210-D"
+          ],
+          "regions": [],
+          "protocols": [
+            {
+              "protocol": "modbus",
+              "driver": "zuidwijk_p1",
+              "version": "1.1.2",
+              "ders": [
+                "meter"
+              ],
+              "control": false
+            }
+          ],
+          "firmware_versions": "",
+          "notes": "Dutch DSMR P1 smart-meter via Zuidwijk Serial-to-Ethernet bridge (raw TCP, port 23)."
+        }
+      ]
+    }
+  ]
+}
