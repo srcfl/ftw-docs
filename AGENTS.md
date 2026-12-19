@@ -62,3 +62,14 @@ npm run build
 
 `npm run check` validates all frontmatter, checks device guide schemas, and verifies that `llms.txt` generation succeeds.
 `npm run build` builds the Astro Starlight site and generates `dist/llms*.txt` plus per-page `.md` exports.
+
+## Continuous maintenance (MilliWatt & agents)
+
+MilliWatt has a standing mandate to continuously maintain and improve `srcfl/ftw-docs`:
+
+- **On FTW or driver updates:** Whenever `srcfl/ftw` or `srcfl/device-drivers` ships a new device, protocol change, or setup flow, run `npm run sync:devices` and open a PR updating the affected English and Swedish guides.
+- **From recurring support questions:** Turn recurring, resolved Discord/support questions into general, anonymized documentation updates via PR (never include personal data, usernames, serial numbers, or private network details).
+- **Direct support links & stable anchors:** Use `llms.txt`, `llms-en.txt`, or `llms-sv.txt` to find both the canonical web URL (`https://ftw.energy/docs/...`) and section anchors so users can be sent directly to the exact page and section in their language.
+- **Recommended stable H2 anchors for new/updated guides:**
+  - English: `#prerequisites`, `#setup`, `#troubleshooting`
+  - Swedish: `#forutsattningar`, `#installation`, `#felsokning`

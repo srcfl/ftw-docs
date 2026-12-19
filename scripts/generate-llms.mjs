@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Generates LLM- and agent-friendly Markdown artifacts into dist/:
- *  - dist/llms.txt (llmstxt.org compliant index for EN + SV)
+ *  - dist/llms.txt (llmstxt.org compliant index for EN + SV with canonical web URL, raw .md URL, and H2 anchors)
  *  - dist/llms-en.txt, dist/llms-sv.txt
  *  - dist/llms-full.txt, dist/llms-full-en.txt, dist/llms-full-sv.txt
  *  - Clean per-page .md exports at dist/<slug>.md (e.g. dist/devices/pixii.md, dist/sv/devices/pixii.md)
@@ -27,6 +27,29 @@ function walk(dir) {
   return out.sort();
 }
 
+function slugifyHeading(text) {
+  // Match GitHub/Starlight slugger style while handling Swedish characters cleanly
+  return text
+    .toLowerCase()
+    .replace(/`/g, '')
+    .replace(/[^\p{L}\p{N}\s-]/gu, '')
+    .trim()
+    .replace(/\s+/g, '-')
+    .replace(/-+/g, '-');
+}
+
+function extractAnchors(body) {
+  const anchors = [];
+  for (const line of body.split(/\r?\n/)) {
+    const m = line.match(/^##\s+(.+?)\s*$/);
+    if (m) {
+      const slug = slugifyHeading(m[1]);
+      if (slug) anchors.push('#' + slug);
+    }
+  }
+  return anchors;
+}
+
 export function parseDocFile(filePath) {
   const raw = fs.readFileSync(filePath, 'utf8');
   const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
@@ -39,7 +62,16 @@ export function parseDocFile(filePath) {
   const noExt = rel.replace(/\.mdx?$/, '');
   const lang = noExt === 'sv' || noExt.startsWith('sv/') ? 'sv' : 'en';
   const mdRelPath = `${noExt}.md`;
-  const url = `${BASE_URL}/${mdRelPath}`;
+  const mdUrl = `${BASE_URL}/${mdRelPath}`;
+
+  // Canonical web URL (Astro Starlight route)
+  let webPath;
+  if (noExt === 'index') webPath = '/';
+  else if (noExt.endsWith('/index')) webPath = '/' + noExt.slice(0, -'/index'.length) + '/';
+  else webPath = '/' + noExt + '/';
+  const webUrl = `${BASE_URL}${webPath}`;
+
+  const anchors = extractAnchors(body);
 
   const stripped = lang === 'sv' ? noExt.replace(/^sv\/?/, '') : noExt;
   const parts = stripped.split('/').filter(Boolean);
@@ -53,7 +85,10 @@ export function parseDocFile(filePath) {
     lang,
     section,
     mdRelPath,
-    url,
+    url: mdUrl,
+    mdUrl,
+    webUrl,
+    anchors,
     frontmatter,
     body,
   };
@@ -79,7 +114,11 @@ function renderSinglePageMarkdown(doc) {
   if (typeof doc.frontmatter.control_supported === 'boolean') {
     meta.push(`- **Control supported:** ${doc.frontmatter.control_supported ? 'Yes' : 'No (read-only)'}`);
   }
-  meta.push(`- **Source URL:** ${doc.url}`);
+  meta.push(`- **Web URL:** ${doc.webUrl}`);
+  meta.push(`- **Markdown URL:** ${doc.mdUrl}`);
+  if (doc.anchors.length) {
+    meta.push(`- **Sections:** ${doc.anchors.join(', ')}`);
+  }
   lines.push(...meta, '', cleanBodyForMarkdown(doc.body), '');
   return lines.join('\n');
 }
@@ -108,7 +147,8 @@ function renderSectionList(docs, lang) {
     out.push(`## ${SECTION_LABELS[lang][sec] || sec}`, '');
     for (const d of items) {
       const desc = d.frontmatter.description ? `: ${d.frontmatter.description}` : '';
-      out.push(`- [${d.frontmatter.title}](${d.url})${desc}`);
+      const anchorsPart = d.anchors.length ? ` | Sections: ${d.anchors.join(', ')}` : '';
+      out.push(`- [${d.frontmatter.title}](${d.webUrl}) ([.md](${d.mdUrl}))${desc}${anchorsPart}`);
     }
     out.push('');
   }
@@ -120,7 +160,7 @@ function renderLlmsIndex(docs, mode) {
     return [
       '# FTW Documentation (English)',
       '',
-      '> Official English documentation for FTW — a local-first home energy management system (EMS). Every page is available as clean Markdown by appending .md to its URL.',
+      '> Official English documentation for FTW — a local-first home energy management system (EMS). Each entry lists its canonical web URL (for user support links), raw .md URL (for LLM reading), and H2 section anchors.',
       '',
       '## Bundles',
       '',
@@ -135,7 +175,7 @@ function renderLlmsIndex(docs, mode) {
     return [
       '# FTW Dokumentation (Svenska)',
       '',
-      '> Officiell svensk dokumentation för FTW — lokal energistyrning för hemmet. Varje sida finns som ren Markdown genom att lägga till .md på adressen.',
+      '> Officiell svensk dokumentation för FTW — lokal energistyrning för hemmet. Varje post listar kanonisk webblänk (för direktlänkar i support/MilliWatt), rå .md-länk (för LLM-läsning) samt sektionsankare.',
       '',
       '## Samlingsfiler',
       '',
@@ -151,7 +191,7 @@ function renderLlmsIndex(docs, mode) {
   return [
     '# FTW Documentation',
     '',
-    '> Official documentation for FTW (Forty-Two Watts) — local-first home energy management for solar inverters, batteries, EV chargers, heat pumps, and meters. Available in English and Swedish, with clean Markdown at every URL (.md).',
+    '> Official documentation for FTW (Forty-Two Watts) — local-first home energy management for solar inverters, batteries, EV chargers, heat pumps, and meters. Available in English and Swedish, with canonical web links, raw .md links, and section anchors for direct support linking.',
     '',
     '## Quick Links for LLMs & Agents',
     '',
