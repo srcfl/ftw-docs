@@ -44,6 +44,12 @@ If the search ends without finding anything, you're back at the start screen. Ch
 - On Android or the web app, scan from **inside** the app instead (**Scan the pairing QR**), or use **Enter pairing code**.
 - For Home Assistant, make sure **FTW Cloud** is turned on, because the link goes through it.
 
+## After you claim a box {#after-claim}
+
+On a new FTW box you scan the label's first QR code, choose your assistant and press **Allow** once. The claim page shows your assistant's privacy note and plugin terms, not FTW Cloud's terms.
+
+Afterwards the box page, under **Settings → Access**, reads: "FTW Cloud carries encrypted connections to this box and keeps no copy of your home's data. To use the FTW app away from home, accept FTW Cloud's terms." This does not mean the box forgot your claim. Your assistant works without it. Choose **Accept FTW Cloud's terms** only if you want the app away from home: Sourceful then keeps a readable copy of your energy data, and the terms include project statistics. A box that accepted older terms asks you to accept the current ones instead.
+
 ## Good to know {#good-to-know}
 
 - **FTW Cloud:** The app reaches your box through FTW Cloud, which keeps a readable copy of your energy data while enabled. Your box continues to run locally without Cloud, and you can turn FTW Cloud off at any time under **Settings → FTW app → Turn FTW Cloud off**.

@@ -44,6 +44,12 @@ Hittar sökningen inget hamnar du på startskärmen igen. Kontrollera att Blueto
 - På Android eller i webbappen kan du skanna **inifrån** appen i stället (**Skanna QR-koden**) eller använda **Ange parkod**.
 - För Home Assistant: se till att **FTW Cloud** är påslaget, eftersom länken går via det.
 
+## Efter att du har gjort anspråk på en box {#after-claim}
+
+På en ny FTW-box skannar du etikettens första QR-kod, väljer din assistent och trycker **Allow** en gång. Anspråkssidan visar assistentens integritetstext och tilläggsvillkor, inte FTW Clouds villkor.
+
+Därefter står det på boxens sida under **Settings → Access**: "FTW Cloud carries encrypted connections to this box and keeps no copy of your home's data. To use the FTW app away from home, accept FTW Cloud's terms." Det betyder inte att boxen glömt ditt anspråk. Din assistent fungerar utan det. Välj **Accept FTW Cloud's terms** bara om du vill använda appen när du är borta: Sourceful sparar då en läsbar kopia av din energidata, och villkoren omfattar projektstatistik. En box som godkänt äldre villkor ber dig godkänna de nuvarande i stället.
+
 ## Bra att veta {#bra-att-veta}
 
 - **FTW Cloud:** Appen når din box via FTW Cloud, som har en läsbar kopia av din energidata medan det är påslaget. Boxen fortsätter att köra lokalt utan Cloud, och du kan stänga av FTW Cloud när som helst under **Settings → FTW app → Turn FTW Cloud off**.
