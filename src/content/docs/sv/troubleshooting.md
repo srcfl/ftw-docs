@@ -1,0 +1,73 @@
+---
+title: Felsökning & FAQ
+description: Vanliga FTW-problem och lösningar — Modbus TCP-fel, fastnade sockets, flera klienter, ändrad IP, myUplink OAuth och elbilsladdning.
+---
+
+Snabba lösningar på de vanligaste problemen vid installation och drift av FTW.
+
+<span id="modbus-connection-refused"></span>
+
+## Modbus-anslutning nekad
+
+**Symptom:** FTW loggar `connection refused` mot din växelriktare eller ditt batteri.
+
+**Kontrollera detta:**
+1. Verifiera att **Modbus TCP** faktiskt är aktiverat i växelriktarens app, lokala webbgränssnitt eller display (många levereras med Modbus TCP avstängt).
+2. Dubbelkolla **TCP-porten** — standard är `502`, men SolarEdge använder ofta `1502`, Huawei `502` eller `6607`, och Deye/Solarman `8899`.
+3. Testa från en annan dator på samma nätverk med `nc -zv <ip> <port>` eller QModMaster.
+
+<span id="stale-modbus-socket"></span>
+
+## Fastnad Modbus-anslutning
+
+**Symptom:** Efter en hård omstart av FTW-boxen, en uppdatering eller över natten öppnas TCP (eller återansluter snabbt) men växelriktaren ger inga Modbus-svar, och att starta om drivrutinen i FTW hjälper bara en kort stund.
+
+**Varför det händer:** Många Wi-Fi-/LAN-donglar (t.ex. GoodWe, SolarEdge, Sungrow) klarar bara en enda TCP-anslutning och städar inte upp en halvöppen "spök-socket" efter ett plötsligt avbrott.
+
+**Lösning:**
+1. Starta om eller dra ur och sätt tillbaka växelriktarens Wi-Fi-/LAN-dongel (vänta ca 30 sekunder) så rensas dess TCP-tabell.
+2. Använd **nätverkskabel (Ethernet)** i stället för Wi-Fi-dongel om växelriktaren har en inbyggd LAN-port.
+3. Kontrollera att ingen annan klient konkurrerar om samma port.
+
+<span id="multiple-modbus-masters"></span>
+
+## Flera Modbus-klienter samtidigt
+
+**Symptom:** Avläsningar tappas då och då, värden fryser eller en integration kopplas ner när en annan startar.
+
+**Lösning:** De flesta villaväxelriktare tillåter bara **en** aktiv Modbus TCP-klient åt gången. Stäng av Modbus-pollning i Home Assistant, Node-RED eller andra EMS som pekar på samma växelriktare. Vill du få in FTW:s värden i Home Assistant, använd FTW:s MQTT-integration i stället för att polla växelriktaren dubbelt.
+
+<span id="ip-address-changed"></span>
+
+## Enhetens IP-adress har ändrats
+
+**Symptom:** En enhet som fungerade igår visar plötsligt `timeout` eller `unreachable` efter routeromstart eller strömavbrott.
+
+**Lösning:** Kontrollera enhetens nya IP-adress i routerns DHCP-lista, uppdatera IP:n under **Inställningar → Enheter** i FTW, och lägg in en **DHCP-reservation (statisk IP)** i routern för både FTW-boxen och alla lokala energienheter.
+
+<span id="device-not-responding"></span>
+
+## Enheten svarar inte
+
+**Symptom:** FTW får timeout vid pollning av en lokal enhet.
+
+**Kontrollera detta:**
+1. Säkerställ att FTW-datorn och enheten ligger på **samma subnät/VLAN** (gäst- eller isolerade IoT-nät blockerar ofta lokal trafik mellan enheter).
+2. Kontrollera Unit ID (oftast `1`, ibland `0` eller `255`).
+3. Kontrollera att växelriktaren är vaken (vissa rena solcellsväxelriktare utan batteri stänger ner kommunikationsmodulen på natten).
+
+<span id="myuplink-invalid-grant"></span>
+
+## myUplink token-förnyelse misslyckades
+
+**Symptom:** Loggen visar `MyUplink: token refresh failed: HTTP 400: {"error":"invalid_grant"}`.
+
+**Lösning:** Din OAuth refresh-token har gått ut eller återkallats. Gå till **Inställningar → Enheter → MyUplink** i FTW och klicka på **Connect to MyUplink** igen (slutför inloggningen inom 15 minuter).
+
+<span id="battery-charging-ev"></span>
+
+## Hembatteriet laddar ur till elbilen
+
+**Symptom:** Hembatteriet laddar ur medan elbilen laddar trots att du stängt av att batteriet ska täcka elbilsladdning.
+
+**Kontrollera detta:** FTW kan bara undvika att tömma batteriet till elbilen när FTW känner till laddboxens faktiska effekt (och `battery_covers_ev` är av). Kontrollera att laddboxen är tillagd i FTW och rapporterar aktuell laddeffekt korrekt, samt att inget annat externt styrsystem styr batteriet samtidigt.

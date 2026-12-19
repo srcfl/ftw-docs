@@ -1,0 +1,59 @@
+---
+title: Troubleshooting & FAQ
+description: Common FTW issues and fixes — Modbus TCP errors, stale sockets, single-client limits, IP changes, myUplink OAuth, and EV charging.
+---
+
+Quick solutions to the most common setup and day-to-day issues in FTW.
+
+## Modbus connection refused
+
+**Symptom:** FTW logs `connection refused` when trying to reach your inverter or battery.
+
+**What to check:**
+1. Confirm **Modbus TCP** is actually enabled in the inverter's app, web UI, or display (many inverters ship with Modbus TCP turned off).
+2. Double-check the **TCP port** — standard is `502`, but SolarEdge commonly uses `1502`, Huawei uses `502` or `6607`, and Deye/Solarman loggers use `8899`.
+3. Test from another computer on the same LAN with `nc -zv <ip> <port>` or QModMaster.
+
+## Stale Modbus socket
+
+**Symptom:** After a hard reboot of your FTW box, a firmware update, or overnight, TCP connects (or rapidly reconnects) but the inverter returns no Modbus answers, and restarting the FTW driver only helps briefly.
+
+**Why it happens:** Many Wi-Fi/LAN dongles (such as GoodWe, SolarEdge, or Sungrow dongles) only allow a single TCP socket and fail to clean up a half-open "ghost" socket after an abrupt disconnect.
+
+**Fix:**
+1. Power-cycle or unplug/replug the inverter's Wi-Fi/LAN dongle (wait ~30 seconds) so it clears its TCP socket table.
+2. Prefer a **wired Ethernet** connection over a Wi-Fi dongle whenever the inverter has a built-in LAN port.
+3. Make sure no second client is competing for the port.
+
+## Multiple Modbus masters
+
+**Symptom:** Readings drop out intermittently, values freeze, or one system disconnects whenever another starts.
+
+**Fix:** Most residential inverters only accept **one** Modbus TCP client at a time. Disable Modbus polling in Home Assistant, Node-RED, or any other EMS/second FTW box pointing at the same inverter. If you want FTW's values in Home Assistant, use FTW's MQTT integration instead of polling the inverter twice.
+
+## IP address changed
+
+**Symptom:** A device that worked yesterday suddenly shows `timeout` or `unreachable` after a router reboot or power outage.
+
+**Fix:** Check your router's DHCP client list for the device's new IP address, update the IP in FTW under **Settings → Devices**, and create a **DHCP reservation (static IP)** in your router for both the FTW box and every local energy device.
+
+## Device not responding
+
+**Symptom:** FTW reports a timeout when polling a local device.
+
+**What to check:**
+1. Verify your FTW computer and the device are on the **same subnet/VLAN** (guest or isolated IoT Wi-Fi networks often block LAN-to-LAN traffic).
+2. Check Unit ID (most devices use `1`, some use `0` or `255`).
+3. Confirm the inverter is awake (some pure PV string inverters power down their communication module at night when solar production is zero).
+
+## myUplink invalid grant
+
+**Symptom:** Logs show `MyUplink: token refresh failed: HTTP 400: {"error":"invalid_grant"}`.
+
+**Fix:** Your OAuth refresh token has expired or been revoked. Open **Settings → Devices → MyUplink** in FTW and click **Connect to MyUplink** again to authorize a fresh token (complete the redirect within 15 minutes).
+
+## Battery charging EV
+
+**Symptom:** Your home battery discharges while your EV is charging even though you disabled charging the car from the battery.
+
+**What to check:** FTW avoids discharging the home battery into an EV only when it knows the EV charger's live load (and `battery_covers_ev` is off). Make sure your EV charger is added in FTW and reporting live charging power accurately, and check that no competing external controller is overriding the battery.

@@ -1,0 +1,19 @@
+{
+  "name": "ftw-docs",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "sync:devices": "node scripts/sync-devices.mjs",
+    "check": "node scripts/check-docs.mjs",
+    "build:llms": "node scripts/generate-llms.mjs",
+    "build": "astro build && node scripts/generate-llms.mjs",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "^0.34.3",
+    "astro": "^5.7.13",
+    "js-yaml": "^4.1.0"
+  }
+}
