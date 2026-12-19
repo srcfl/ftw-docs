@@ -1,0 +1,10 @@
+{
+  "name": "ftw-docs",
+  "main": "./worker.mjs",
+  "compatibility_date": "2026-12-19",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page"
+  }
+}
