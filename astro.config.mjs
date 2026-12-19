@@ -49,9 +49,22 @@ export default defineConfig({
             { label: 'SolarEdge', translations: { sv: 'SolarEdge' }, slug: 'devices/solaredge' },
             { label: 'Sungrow', translations: { sv: 'Sungrow' }, slug: 'devices/sungrow' },
             { label: 'Ferroamp', translations: { sv: 'Ferroamp' }, slug: 'devices/ferroamp' },
+            { label: 'Fronius', translations: { sv: 'Fronius' }, slug: 'devices/fronius' },
+            { label: 'Huawei', translations: { sv: 'Huawei' }, slug: 'devices/huawei' },
+            { label: 'SMA', translations: { sv: 'SMA' }, slug: 'devices/sma' },
+            { label: 'Solis', translations: { sv: 'Solis' }, slug: 'devices/solis' },
+            { label: 'Deye', translations: { sv: 'Deye' }, slug: 'devices/deye' },
+            { label: 'Victron Energy', translations: { sv: 'Victron Energy' }, slug: 'devices/victron' },
             { label: 'Zaptec', translations: { sv: 'Zaptec' }, slug: 'devices/zaptec' },
             { label: 'Easee', translations: { sv: 'Easee' }, slug: 'devices/easee' },
             { label: 'Sourceful Zap', translations: { sv: 'Sourceful Zap' }, slug: 'devices/sourceful-zap' },
+          ],
+        },
+        {
+          label: 'Troubleshooting & FAQ',
+          translations: { sv: 'Felsökning & FAQ' },
+          items: [
+            { label: 'Troubleshooting & FAQ', translations: { sv: 'Felsökning & FAQ' }, slug: 'troubleshooting' },
           ],
         },
         {

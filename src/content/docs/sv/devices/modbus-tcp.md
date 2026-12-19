@@ -1,32 +1,41 @@
 ---
 title: Modbus TCP — allmän guide
-description: Praktisk checklista för nätverk, statisk IP, portar, Unit ID och felsökning av Modbus TCP i FTW.
+description: Praktisk checklista för nätverk, vanliga portar, verifiering och felsökning av Modbus TCP i FTW.
 ---
 
-De flesta växelriktare, batterisystem och elmätare i FTW pratar lokalt över **Modbus TCP**. Till skillnad från moln-API:er stannar trafiken på ditt eget nätverk och fortsätter fungera även om internet går ner.
+De flesta växelriktare, batterisystem och elmätare i FTW pratar lokalt över **Modbus TCP**. Till skillnad från moln-API:er stannar trafiken på ditt hemnätverk och fortsätter fungera även om internet går ner.
 
-## Innan du börjar
+## Förutsättningar
 
 1. **Samma lokala nätverk (LAN):** Sätt FTW-datorn och din växelriktare/ditt batteri på samma subnät, eller se till att brandväggen tillåter TCP-trafik mellan dem.
-2. **Nätverkskabel slår Wi-Fi:** Om utrustningen har Ethernet-uttag eller kabelansluten dongel är det betydligt stabilare än Wi-Fi för aktiv styrning.
+2. **Nätverkskabel slår Wi-Fi:** Om utrustningen har Ethernet-uttag är det betydligt stabilare än Wi-Fi-dongel för aktiv styrning och ger färre tappade anslutningar.
 3. **Statisk IP (DHCP-reservation):** Ge både FTW-boxen och alla Modbus TCP-enheter en fast IP-adress i routern så att kopplingen inte bryts efter en routeromstart.
 
-## Det här behöver du från varje enhet
+## Vanliga TCP-portar & Unit ID
 
-- **Lokal IP-adress** (till exempel `192.168.1.x` — syns i routerns klientlista).
-- **TCP-port:** Standard för Modbus är **`502`**, men vissa tillverkare använder en annan port (SolarEdge använder till exempel ofta **`1502`**). Kontrollera alltid märkesguiden.
-- **Unit ID (Slave ID):** Oftast `1` (eller `0` / `255` beroende på tillverkare eller seriekopplade enheter).
-- **Modbus TCP aktiverat på enheten:** Många växelriktare levereras med Modbus TCP avstängt och kräver att man slår på det i tillverkarens installatörsapp, lokala webbgränssnitt eller display.
+Port **`502`** är standard för Modbus TCP, men flera tillverkare använder andra portar:
 
-## Vanliga problem med Modbus TCP
+| Märke / utrustning | Vanlig TCP-port | Typiskt Unit ID |
+| --- | --- | --- |
+| Standard Modbus TCP (Sungrow, SMA, Fronius, Ferroamp, Victron, Pixii) | `502` | `1` (eller `0` / `255`) |
+| SolarEdge | `1502` (eller `502`) | `1` |
+| Huawei (SDongle) | `502` eller `6607` | `1` |
+| Deye / Solarman Wi-Fi-logger | `8899` (eller `502` via TCP-gateway) | `1` |
 
-| Symptom | Trolig orsak & vad du bör kolla |
-| --- | --- |
-| Connection refused | Modbus TCP är inte påslaget i växelriktaren/dongeln, eller fel TCP-port. |
-| Timeout | Fel IP-adress, enheten ligger på ett isolerat gäst-/IoT-VLAN, eller brandväggen blockerar porten. |
-| Tappar kontakten / ryckiga värden | **En-klient-gräns:** Många växelriktare och Wi-Fi-donglar tillåter bara **en** aktiv Modbus TCP-klient åt gången. Se till att inte Home Assistant, ett annat EMS eller en andra FTW-box pollar samma enhet samtidigt. |
-| Läsning funkar, men inte styrning | Kontrollera om drivrutinen stöder styrning i [Stödda enheter](/docs/sv/devices/catalog/) och att extern styrning är aktiverad i enhetens inställningar. |
+Kontrollera alltid port och Unit ID i växelriktarens app eller lokala webbgränssnitt.
 
-## Nästa steg
+## Så testar du om Modbus TCP är öppet
 
-Välj ditt märke i menyn till vänster eller sök i [Stödda enheter (katalog)](/docs/sv/devices/catalog/).
+Från en dator på samma hemnätverk:
+
+- **Snabb portkoll (Linux/macOS):** `nc -zv <växelriktarens-ip> 502` (byt `502` mot `1502` eller `6607` vid behov).
+- **Grafiskt verktyg:** Använd **QModMaster** (**Options → Modbus TCP**, ange Slave IP, TCP-port, Unit ID `1` och klicka **Connect**). Grön statusindikator bekräftar att Modbus TCP svarar.
+
+## Felsökning
+
+Se hela sidan [Felsökning & FAQ](/docs/sv/troubleshooting/) för konkreta åtgärder:
+
+- [Modbus-anslutning nekad (connection refused)](/docs/sv/troubleshooting/#modbus-connection-refused)
+- [Fastnad / spökande Modbus TCP-anslutning](/docs/sv/troubleshooting/#stale-modbus-socket)
+- [Flera Modbus-klienter samtidigt](/docs/sv/troubleshooting/#multiple-modbus-masters)
+- [Enhetens IP-adress har ändrats](/docs/sv/troubleshooting/#ip-address-changed)

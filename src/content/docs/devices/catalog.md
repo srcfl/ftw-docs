@@ -26,7 +26,7 @@ This page is auto-generated from [srcfl/device-drivers](https://github.com/srcfl
 | Circutor | CEM / CVM | modbus | Read-only | — |
 | CTC | EcoZenith i250/i255 | modbus | Read-only | — |
 | CTEK | CTEK Chargestorm (API v1), CTEK Chargestorm (API v2), CTEK Chargestorm (Modbus + MQTT) | modbus | Yes | — |
-| Deye | Deye microinverter, SUN Single-Phase Hybrid (LV), SUN String (Grid-Tie), SUN Three-Phase HV Hybrid, SUN Three-Phase Hybrid, SUN-xK-SG0xLP3 / HP3 hybrid | modbus | Yes | — |
+| Deye | Deye microinverter, SUN Single-Phase Hybrid (LV), SUN String (Grid-Tie), SUN Three-Phase HV Hybrid, SUN Three-Phase Hybrid, SUN-xK-SG0xLP3 / HP3 hybrid | modbus | Yes | [Open guide](/docs/devices/deye/) |
 | Easee | Easee Cloud | http | Yes | [Open guide](/docs/devices/easee/) |
 | Eastron | SDM630 | modbus | Read-only | — |
 | Enphase | Enphase IQ Gateway | http | Read-only | — |
@@ -34,15 +34,15 @@ This page is auto-generated from [srcfl/device-drivers](https://github.com/srcfl
 | Etrel | INCH | modbus | Yes | — |
 | Ferroamp | DC2 V2X, EnergyHub | modbus, mqtt | Yes | [Open guide](/docs/devices/ferroamp/) |
 | Fox ESS | 1K5 (Three-Phase Hybrid), H3-Smart | modbus | Yes | — |
-| Fronius | Fronius Primo (Classic), Fronius Symo (Classic), Fronius Tauro, Fronius Verto, Primo GEN24, Smart Meter TS, Solar API (All Models), Symo GEN24 | http, modbus | Read-only | — |
+| Fronius | Fronius Primo (Classic), Fronius Symo (Classic), Fronius Tauro, Fronius Verto, Primo GEN24, Smart Meter TS, Solar API (All Models), Symo GEN24 | http, modbus | Read-only | [Open guide](/docs/devices/fronius/) |
 | GARO | GLB | http | Read-only | — |
-| Ginlong Solis | Solis string inverter | modbus | Read-only | — |
+| Ginlong Solis | Solis string inverter | modbus | Read-only | [Open guide](/docs/devices/solis/) |
 | go-e | go-e Charger (HTTP API v2), go-e Charger (Modbus TCP) | http, modbus | Yes | — |
 | Growatt | MAX Series (Three-Phase Commercial), MIC Series (Micro), MIN Series (Single-Phase String), MOD Series (Three-Phase String), SPH Series (Single-Phase Hybrid), SPH-TL3 Series (Three-Phase Hybrid) | modbus | Read-only | [Open guide](/docs/devices/growatt/) |
 | HardyBarth | eCB1 and Salia controllers | http | Yes | — |
 | Home Assistant | Charger (Home Assistant MQTT), Vehicle (Home Assistant MQTT) | mqtt | Yes | — |
 | Hoymiles | HM Series, HMS Series, HMS Series (WiFi), HMT Series, HMT Series (Three-Phase) | http, mqtt | Read-only | — |
-| Huawei | LUNA2000 (Battery), SUN2000 (Single-Phase), SUN2000 (Three-Phase Commercial), SUN2000 (Three-Phase Residential), SmartLogger | modbus | Read-only | — |
+| Huawei | LUNA2000 (Battery), SUN2000 (Single-Phase), SUN2000 (Three-Phase Commercial), SUN2000 (Three-Phase Residential), SmartLogger | modbus | Read-only | [Open guide](/docs/devices/huawei/) |
 | Iskraemeco | AM550 | serial | Read-only | — |
 | Janitza | UMG Series | modbus | Read-only | — |
 | Kaifa | MA Series DLMS (AT), MA Series HAN | serial | Read-only | — |
@@ -70,13 +70,13 @@ This page is auto-generated from [srcfl/device-drivers](https://github.com/srcfl
 | Shelly | 1PM Gen3, 2PM Gen3, 3EM Gen3, EM Gen3, Mini PM Gen3, Plug S Gen3, Plus 1PM, Plus 2PM, Plus Plug S, Pro 3EM, Pro 4PM, Pro EM-50 | http | Read-only | — |
 | Siemens | PAC Series | modbus | Read-only | — |
 | Sigenergy | Sigen Hybrid Single-Phase (3-6kW), Sigen Hybrid Three-Phase (5-30kW), SigenStor EC Single-Phase (3-12kW), SigenStor EC Three-Phase (5-30kW) | modbus | Yes | — |
-| SMA | SMA Home Manager 2.0, SMA PV inverter (non-hybrid), Sunny Boy, Sunny Island, Sunny Tripower, Sunny Tripower CORE1, Sunny Tripower CORE2, Sunny Tripower X | modbus | Yes | — |
+| SMA | SMA Home Manager 2.0, SMA PV inverter (non-hybrid), Sunny Boy, Sunny Island, Sunny Tripower, Sunny Tripower CORE1, Sunny Tripower CORE2, Sunny Tripower X | modbus | Yes | [Open guide](/docs/devices/sma/) |
 | Socomec | Diris / countis | modbus | Read-only | — |
 | Sofar Solar | HYD Series (Three-Phase Hybrid), HYD-ES (Single-Phase Hybrid), ME Series (Single-Phase Hybrid) | modbus | Read-only | — |
 | SolarEdge | SE Series (Single-Phase), SE Series (Three-Phase), SolarEdge Home, SolarEdge inverter (PV only), SolarEdge legacy (K-series with display), StorEdge | modbus | Yes | [Open guide](/docs/devices/solaredge/) |
 | SolaX | X1 Hybrid G4, X3 Hybrid G4, X3 Hybrid G4 PRO, X3 MIC/PRO G2 (String) | modbus | Read-only | — |
 | Solinteg | M2HS Gen2 Single-Phase, M2HT Gen2 Three-Phase (25-50kW), MHS Gen1 Single-Phase, MHT Gen1 Three-Phase 2-MPPT (4-20kW), MHT Gen1 Three-Phase 4-MPPT (25-50kW) | modbus | Yes | — |
-| Solis | S5-GR3P (Three-Phase String), S6-EH1P (Single-Phase Hybrid), S6-EH3P (Three-Phase Hybrid), S6-GC3P 50-125K, S6-GR3P (Three-Phase String), Solis C&I (Commercial) | modbus | Yes | — |
+| Solis | S5-GR3P (Three-Phase String), S6-EH1P (Single-Phase Hybrid), S6-EH3P (Three-Phase Hybrid), S6-GC3P 50-125K, S6-GR3P (Three-Phase String), Solis C&I (Commercial) | modbus | Yes | [Open guide](/docs/devices/solis/) |
 | sonnen | sonnenBatterie | http | Yes | — |
 | Sourceful | Sourceful Zap | http | Read-only | [Open guide](/docs/devices/sourceful-zap/) |
 | Sungrow | SG-CX (Three-Phase Commercial), SG-RT (Three-Phase String), SH-RS (Single-Phase Hybrid), SH-RT (Three-Phase Hybrid), SH-T (Three-Phase Hybrid High-Power) | modbus | Yes | [Open guide](/docs/devices/sungrow/) |
@@ -86,7 +86,7 @@ This page is auto-generated from [srcfl/device-drivers](https://github.com/srcfl
 | Various (Belgian) | Belgian e-MUCS/SMR5 | serial | Read-only | — |
 | Various (DSMR) | DSMR v2.2, DSMR v2.2/v4/v5, DSMR v4.x, DSMR v5.0 | serial | Read-only | — |
 | VARTA | element, link, pulse neo | modbus | Read-only | — |
-| Victron Energy | GX Devices, MultiPlus-II, Quattro-II, SmartShunt, SmartSolar MPPT | modbus, mqtt | Read-only | — |
+| Victron Energy | GX Devices, MultiPlus-II, Quattro-II, SmartShunt, SmartSolar MPPT | modbus, mqtt | Read-only | [Open guide](/docs/devices/victron/) |
 | Volkswagen Group | VAG Vehicle (EU Data Act) | http | Read-only | — |
 | Wallbox | Commander/Pulsar | modbus | Read-only | — |
 | Zaptec | Zaptec Cloud | http | Yes | [Open guide](/docs/devices/zaptec/) |

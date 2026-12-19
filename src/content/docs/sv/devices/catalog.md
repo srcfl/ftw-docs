@@ -26,7 +26,7 @@ Denna sida genereras automatiskt från [srcfl/device-drivers](https://github.com
 | Circutor | CEM / CVM | modbus | Endast läsning | — |
 | CTC | EcoZenith i250/i255 | modbus | Endast läsning | — |
 | CTEK | CTEK Chargestorm (API v1), CTEK Chargestorm (API v2), CTEK Chargestorm (Modbus + MQTT) | modbus | Ja | — |
-| Deye | Deye microinverter, SUN Single-Phase Hybrid (LV), SUN String (Grid-Tie), SUN Three-Phase HV Hybrid, SUN Three-Phase Hybrid, SUN-xK-SG0xLP3 / HP3 hybrid | modbus | Ja | — |
+| Deye | Deye microinverter, SUN Single-Phase Hybrid (LV), SUN String (Grid-Tie), SUN Three-Phase HV Hybrid, SUN Three-Phase Hybrid, SUN-xK-SG0xLP3 / HP3 hybrid | modbus | Ja | [Öppna guide](/docs/sv/devices/deye/) |
 | Easee | Easee Cloud | http | Ja | [Öppna guide](/docs/sv/devices/easee/) |
 | Eastron | SDM630 | modbus | Endast läsning | — |
 | Enphase | Enphase IQ Gateway | http | Endast läsning | — |
@@ -34,15 +34,15 @@ Denna sida genereras automatiskt från [srcfl/device-drivers](https://github.com
 | Etrel | INCH | modbus | Ja | — |
 | Ferroamp | DC2 V2X, EnergyHub | modbus, mqtt | Ja | [Öppna guide](/docs/sv/devices/ferroamp/) |
 | Fox ESS | 1K5 (Three-Phase Hybrid), H3-Smart | modbus | Ja | — |
-| Fronius | Fronius Primo (Classic), Fronius Symo (Classic), Fronius Tauro, Fronius Verto, Primo GEN24, Smart Meter TS, Solar API (All Models), Symo GEN24 | http, modbus | Endast läsning | — |
+| Fronius | Fronius Primo (Classic), Fronius Symo (Classic), Fronius Tauro, Fronius Verto, Primo GEN24, Smart Meter TS, Solar API (All Models), Symo GEN24 | http, modbus | Endast läsning | [Öppna guide](/docs/sv/devices/fronius/) |
 | GARO | GLB | http | Endast läsning | — |
-| Ginlong Solis | Solis string inverter | modbus | Endast läsning | — |
+| Ginlong Solis | Solis string inverter | modbus | Endast läsning | [Öppna guide](/docs/sv/devices/solis/) |
 | go-e | go-e Charger (HTTP API v2), go-e Charger (Modbus TCP) | http, modbus | Ja | — |
 | Growatt | MAX Series (Three-Phase Commercial), MIC Series (Micro), MIN Series (Single-Phase String), MOD Series (Three-Phase String), SPH Series (Single-Phase Hybrid), SPH-TL3 Series (Three-Phase Hybrid) | modbus | Endast läsning | [Öppna guide](/docs/sv/devices/growatt/) |
 | HardyBarth | eCB1 and Salia controllers | http | Ja | — |
 | Home Assistant | Charger (Home Assistant MQTT), Vehicle (Home Assistant MQTT) | mqtt | Ja | — |
 | Hoymiles | HM Series, HMS Series, HMS Series (WiFi), HMT Series, HMT Series (Three-Phase) | http, mqtt | Endast läsning | — |
-| Huawei | LUNA2000 (Battery), SUN2000 (Single-Phase), SUN2000 (Three-Phase Commercial), SUN2000 (Three-Phase Residential), SmartLogger | modbus | Endast läsning | — |
+| Huawei | LUNA2000 (Battery), SUN2000 (Single-Phase), SUN2000 (Three-Phase Commercial), SUN2000 (Three-Phase Residential), SmartLogger | modbus | Endast läsning | [Öppna guide](/docs/sv/devices/huawei/) |
 | Iskraemeco | AM550 | serial | Endast läsning | — |
 | Janitza | UMG Series | modbus | Endast läsning | — |
 | Kaifa | MA Series DLMS (AT), MA Series HAN | serial | Endast läsning | — |
@@ -70,13 +70,13 @@ Denna sida genereras automatiskt från [srcfl/device-drivers](https://github.com
 | Shelly | 1PM Gen3, 2PM Gen3, 3EM Gen3, EM Gen3, Mini PM Gen3, Plug S Gen3, Plus 1PM, Plus 2PM, Plus Plug S, Pro 3EM, Pro 4PM, Pro EM-50 | http | Endast läsning | — |
 | Siemens | PAC Series | modbus | Endast läsning | — |
 | Sigenergy | Sigen Hybrid Single-Phase (3-6kW), Sigen Hybrid Three-Phase (5-30kW), SigenStor EC Single-Phase (3-12kW), SigenStor EC Three-Phase (5-30kW) | modbus | Ja | — |
-| SMA | SMA Home Manager 2.0, SMA PV inverter (non-hybrid), Sunny Boy, Sunny Island, Sunny Tripower, Sunny Tripower CORE1, Sunny Tripower CORE2, Sunny Tripower X | modbus | Ja | — |
+| SMA | SMA Home Manager 2.0, SMA PV inverter (non-hybrid), Sunny Boy, Sunny Island, Sunny Tripower, Sunny Tripower CORE1, Sunny Tripower CORE2, Sunny Tripower X | modbus | Ja | [Öppna guide](/docs/sv/devices/sma/) |
 | Socomec | Diris / countis | modbus | Endast läsning | — |
 | Sofar Solar | HYD Series (Three-Phase Hybrid), HYD-ES (Single-Phase Hybrid), ME Series (Single-Phase Hybrid) | modbus | Endast läsning | — |
 | SolarEdge | SE Series (Single-Phase), SE Series (Three-Phase), SolarEdge Home, SolarEdge inverter (PV only), SolarEdge legacy (K-series with display), StorEdge | modbus | Ja | [Öppna guide](/docs/sv/devices/solaredge/) |
 | SolaX | X1 Hybrid G4, X3 Hybrid G4, X3 Hybrid G4 PRO, X3 MIC/PRO G2 (String) | modbus | Endast läsning | — |
 | Solinteg | M2HS Gen2 Single-Phase, M2HT Gen2 Three-Phase (25-50kW), MHS Gen1 Single-Phase, MHT Gen1 Three-Phase 2-MPPT (4-20kW), MHT Gen1 Three-Phase 4-MPPT (25-50kW) | modbus | Ja | — |
-| Solis | S5-GR3P (Three-Phase String), S6-EH1P (Single-Phase Hybrid), S6-EH3P (Three-Phase Hybrid), S6-GC3P 50-125K, S6-GR3P (Three-Phase String), Solis C&I (Commercial) | modbus | Ja | — |
+| Solis | S5-GR3P (Three-Phase String), S6-EH1P (Single-Phase Hybrid), S6-EH3P (Three-Phase Hybrid), S6-GC3P 50-125K, S6-GR3P (Three-Phase String), Solis C&I (Commercial) | modbus | Ja | [Öppna guide](/docs/sv/devices/solis/) |
 | sonnen | sonnenBatterie | http | Ja | — |
 | Sourceful | Sourceful Zap | http | Endast läsning | [Öppna guide](/docs/sv/devices/sourceful-zap/) |
 | Sungrow | SG-CX (Three-Phase Commercial), SG-RT (Three-Phase String), SH-RS (Single-Phase Hybrid), SH-RT (Three-Phase Hybrid), SH-T (Three-Phase Hybrid High-Power) | modbus | Ja | [Öppna guide](/docs/sv/devices/sungrow/) |
@@ -86,7 +86,7 @@ Denna sida genereras automatiskt från [srcfl/device-drivers](https://github.com
 | Various (Belgian) | Belgian e-MUCS/SMR5 | serial | Endast läsning | — |
 | Various (DSMR) | DSMR v2.2, DSMR v2.2/v4/v5, DSMR v4.x, DSMR v5.0 | serial | Endast läsning | — |
 | VARTA | element, link, pulse neo | modbus | Endast läsning | — |
-| Victron Energy | GX Devices, MultiPlus-II, Quattro-II, SmartShunt, SmartSolar MPPT | modbus, mqtt | Endast läsning | — |
+| Victron Energy | GX Devices, MultiPlus-II, Quattro-II, SmartShunt, SmartSolar MPPT | modbus, mqtt | Endast läsning | [Öppna guide](/docs/sv/devices/victron/) |
 | Volkswagen Group | VAG Vehicle (EU Data Act) | http | Endast läsning | — |
 | Wallbox | Commander/Pulsar | modbus | Endast läsning | — |
 | Zaptec | Zaptec Cloud | http | Ja | [Öppna guide](/docs/sv/devices/zaptec/) |

@@ -1,22 +1,23 @@
 ---
 title: FTW Dokumentation
-description: Lokal energistyrning för hemmet — guider för installation, enheter, Modbus TCP och AI-agenter.
+description: Lokal energistyrning för hemmet — guider för installation, enheter, Modbus TCP, felsökning och AI-agenter.
 ---
 
-Välkommen till dokumentationen för **FTW** — kom-igång-guider, enhetskonfiguration och en agentvänlig referens på både svenska och engelska.
+Välkommen till dokumentationen för **FTW** — kom-igång-guider, enhetskonfiguration, felsökning och en agentvänlig referens på både svenska och engelska.
 
 ## Börja här
 
 - [Översikt & installation](/docs/sv/getting-started/install/) — Home Assistant OS, Raspberry Pi eller en vanlig 64-bitars Linux-dator
 - [Parkoppla FTW-appen](/docs/sv/getting-started/pairing/) — Koppla ihop iOS-, Android- eller webbappen med din box
 - [Stödda enheter (katalog)](/docs/sv/devices/catalog/) — Alla 78 tillverkare och 188 modellfamiljer synkade från `srcfl/device-drivers`
-- [Modbus TCP — allmän guide](/docs/sv/devices/modbus-tcp/) — Nätverk, statisk IP, portar, Unit ID och felsökning
+- [Modbus TCP — allmän guide](/docs/sv/devices/modbus-tcp/) — Nätverk, statisk IP, portar, Unit ID och verifiering
+- [Felsökning & FAQ](/docs/sv/troubleshooting/) — Snabba lösningar för Modbus-fel, fastnade anslutningar, ändrad IP och myUplink OAuth
 
-## Populära enhetsguider
+## Enhetsguider
 
-- [Pixii](/docs/sv/devices/pixii/) · [Growatt](/docs/sv/devices/growatt/) · [NIBE (lokal & myUplink)](/docs/sv/devices/nibe/)
-- [SolarEdge](/docs/sv/devices/solaredge/) · [Sungrow](/docs/sv/devices/sungrow/) · [Ferroamp](/docs/sv/devices/ferroamp/)
-- [Zaptec](/docs/sv/devices/zaptec/) · [Easee](/docs/sv/devices/easee/) · [Sourceful Zap](/docs/sv/devices/sourceful-zap/)
+- **Batterier & växelriktare:** [Pixii](/docs/sv/devices/pixii/) · [Growatt](/docs/sv/devices/growatt/) · [SolarEdge](/docs/sv/devices/solaredge/) · [Sungrow](/docs/sv/devices/sungrow/) · [Ferroamp](/docs/sv/devices/ferroamp/) · [Fronius](/docs/sv/devices/fronius/) · [Huawei](/docs/sv/devices/huawei/) · [SMA](/docs/sv/devices/sma/) · [Solis](/docs/sv/devices/solis/) · [Deye](/docs/sv/devices/deye/) · [Victron Energy](/docs/sv/devices/victron/)
+- **Laddboxar:** [Zaptec](/docs/sv/devices/zaptec/) · [Easee](/docs/sv/devices/easee/)
+- **Värmepumpar & mätare:** [NIBE (lokal & myUplink)](/docs/sv/devices/nibe/) · [Sourceful Zap](/docs/sv/devices/sourceful-zap/)
 
 ## Byggd för både människor och AI-agenter
 

@@ -1,6 +1,6 @@
 ---
 title: Growatt
-description: Koppla Growatt sträng- och hybridväxelriktare till FTW över Modbus TCP.
+description: Koppla Growatt sträng- och hybridväxelriktare till FTW över Modbus TCP, inklusive känd felsökning.
 manufacturer: Growatt
 protocols:
   - modbus
@@ -28,10 +28,12 @@ Samtliga familjer nedan använder Modbus-drivrutinen `growatt` (solceller, batte
 - **SPH-serien** (enfas hybrid): SPH3000 – SPH6000
 - **SPH-TL3-serien** (trefas hybrid): SPH5000TL3 – SPH10000TL3
 
-## Checklista för installation
+## Installation
 
-1. Se till att din Growatt-växelriktare (eller lokal Modbus TCP-gateway kopplad till RS-485) går att nå på ditt lokala nätverk med statisk IP-adress.
+1. Se till att din Growatt-växelriktare (eller lokal RS-485-till-Modbus TCP-gateway) går att nå på ditt lokala nätverk med statisk IP-adress.
 2. Följ [Modbus TCP — allmän guide](/docs/sv/devices/modbus-tcp/) för att verifiera IP-adress, port och Unit ID, och kontrollera att ingen annan klient pollar samtidigt.
 3. Öppna **Inställningar → Enheter** i FTW och lägg till drivrutinen **Growatt** (`growatt`).
 
-Har du testat Growatt på riktig hårdvara? Dela gärna dina erfarenheter i [Discord](https://ftw.energy/sv/discord) eller öppna en PR.
+## Felsökning
+
+- **Delvis misslyckade Modbus-läsningar (`driver_poll: N of 19 modbus reads failed`):** Om enstaka registerläsningar misslyckas kan PV-noden tillfälligt markeras offline. När solcellerna tappas bort kan beräknad husförbrukning se ut att falla (energibalans utan solproduktion) utan att huset faktiskt ändrat förbrukning. Säkerställ att ingen annan klient pollar samtidigt och att du kör senaste versionen av `growatt`-drivrutinen.

@@ -1,6 +1,6 @@
 ---
 title: Ferroamp
-description: How to connect Ferroamp EnergyHub and DC2 V2X bidirectional chargers to FTW over local MQTT (or read-only Modbus).
+description: How to enable MQTT or Modbus TCP on Ferroamp EnergyHub and connect EnergyHub + DC2 V2X to FTW.
 manufacturer: Ferroamp
 protocols:
   - mqtt
@@ -17,7 +17,7 @@ der_types:
   - v2x_charger
 ---
 
-FTW supports **Ferroamp EnergyHub** and the **Ferroamp DC2 V2X** bidirectional charger locally over **MQTT**, plus a read-only **Modbus** telemetry option for EnergyHub.
+FTW supports **Ferroamp EnergyHub** and the **Ferroamp DC2 V2X** bidirectional charger locally over **MQTT** (recommended for full control), plus a read-only **Modbus TCP** option for EnergyHub.
 
 ## Supported drivers
 
@@ -27,15 +27,22 @@ FTW supports **Ferroamp EnergyHub** and the **Ferroamp DC2 V2X** bidirectional c
 | EnergyHub / EnergyHub XL | Modbus TCP | `ferroamp_modbus` | battery, meter, pv | Read-only |
 | DC2 V2X (20 kW CCS2) | MQTT | `ferroamp_dc2_v2x` | v2x_charger | Yes |
 
-## Setup checklist — EnergyHub
+## Prerequisites — Enable MQTT or Modbus TCP via Ferroamp Support
 
-1. Place your EnergyHub and FTW box on the same LAN with a static IP reservation for the EnergyHub.
-2. **Use MQTT (`ferroamp`) for full control:** The EnergyHub exposes a local MQTT broker on **port `1883`** with authentication.
-3. In FTW, open **Settings → Devices**, add **Ferroamp** (`ferroamp`), and enter the EnergyHub's IP address, port `1883`, and MQTT credentials.
-4. Only use `ferroamp_modbus` if you explicitly want read-only Modbus telemetry.
+Local MQTT / Modbus TCP access on EnergyHub is enabled by Ferroamp Support:
 
-## Setup checklist — DC2 V2X
+1. Find your EnergyHub's local IP address in your router and reserve a **static IP** (DHCP reservation).
+2. Contact **Ferroamp Support** and request activation of **MQTT** (recommended for full FTW control) or **Modbus TCP** (read-only, default port `502`) for your specific EnergyHub unit.
+3. Wait for confirmation from Ferroamp Support before adding the device in FTW.
+
+## Setup — EnergyHub
+
+1. In FTW, open **Settings → Devices** and add **Ferroamp** (`ferroamp`).
+2. Enter your EnergyHub's local IP address, MQTT **port `1883`**, and MQTT credentials.
+3. Only use `ferroamp_modbus` (port `502`) if you specifically want read-only Modbus telemetry.
+
+## Setup — DC2 V2X
 
 - Always paired with a Ferroamp EnergyHub on the Ferroamp DC nanogrid.
 - Connects via the charger's local MQTT broker on **port `1883`** with authentication.
-- The charger **must be set to Manual mode** to accept MQTT control commands from FTW.
+- The charger **must be in Manual mode** to accept MQTT control commands from FTW.

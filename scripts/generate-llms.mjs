@@ -43,8 +43,13 @@ function extractAnchors(body) {
   for (const line of body.split(/\r?\n/)) {
     const m = line.match(/^##\s+(.+?)\s*$/);
     if (m) {
-      const slug = slugifyHeading(m[1]);
-      if (slug) anchors.push('#' + slug);
+      const explicit = m[1].match(/\{#([a-z0-9-]+)\}\s*$/i);
+      if (explicit) {
+        anchors.push('#' + explicit[1].toLowerCase());
+      } else {
+        const slug = slugifyHeading(m[1]);
+        if (slug) anchors.push('#' + slug);
+      }
     }
   }
   return anchors;
@@ -77,6 +82,7 @@ export function parseDocFile(filePath) {
   const parts = stripped.split('/').filter(Boolean);
   let section = 'overview';
   if (parts.length > 1) section = parts[0];
+  else if (parts[0] === 'troubleshooting') section = 'troubleshooting';
 
   return {
     filePath,
@@ -123,18 +129,20 @@ function renderSinglePageMarkdown(doc) {
   return lines.join('\n');
 }
 
-const SECTION_ORDER = ['overview', 'getting-started', 'devices', 'contributing'];
+const SECTION_ORDER = ['overview', 'getting-started', 'devices', 'troubleshooting', 'contributing'];
 const SECTION_LABELS = {
   en: {
     overview: 'Overview',
     'getting-started': 'Getting Started',
     devices: 'Devices & Setup Guides',
+    troubleshooting: 'Troubleshooting & FAQ',
     contributing: 'Contributing & AI Agents',
   },
   sv: {
     overview: 'Översikt',
     'getting-started': 'Kom igång',
     devices: 'Enheter & konfigurationsguider',
+    troubleshooting: 'Felsökning & FAQ',
     contributing: 'Bidra & AI-agenter',
   },
 };
