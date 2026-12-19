@@ -52,6 +52,7 @@ export default defineConfig({
           items: [
             { label: 'Overview & Install', translations: { sv: 'Översikt & installation' }, slug: 'getting-started/install' },
             { label: 'Pairing the FTW App', translations: { sv: 'Parkoppla FTW-appen' }, slug: 'getting-started/pairing' },
+            { label: 'Joining your Wi-Fi', translations: { sv: 'Anslut till Wi-Fi' }, slug: 'getting-started/wifi' },
             { label: 'Updating FTW', translations: { sv: 'Uppdatera FTW' }, slug: 'getting-started/updating' },
             { label: 'Home Assistant', translations: { sv: 'Home Assistant' }, slug: 'getting-started/home-assistant' },
           ],
