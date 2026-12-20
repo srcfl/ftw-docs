@@ -46,7 +46,7 @@ Hittar sökningen inget hamnar du på startskärmen igen. Kontrollera att Blueto
 
 ## Efter att du har gjort anspråk på en box {#after-claim}
 
-På en ny FTW-box skannar du etikettens första QR-kod, väljer din assistent och trycker **Allow** en gång. Anspråkssidan visar assistentens integritetstext och tilläggsvillkor, inte FTW Clouds villkor.
+När du gör anspråk på en ny FTW-box väljer du din assistent och trycker **Allow** en gång. Anspråkssidan visar assistentens integritetstext och tilläggsvillkor, inte FTW Clouds villkor.
 
 Därefter står det på boxens sida under **Settings → Access**: "FTW Cloud carries encrypted connections to this box and keeps no copy of your home's data. To use the FTW app away from home, accept FTW Cloud's terms." Det betyder inte att boxen glömt ditt anspråk. Din assistent fungerar utan det. Välj **Accept FTW Cloud's terms** bara om du vill använda appen när du är borta: Sourceful sparar då en läsbar kopia av din energidata, och villkoren omfattar projektstatistik. En box som godkänt äldre villkor ber dig godkänna de nuvarande i stället.
 

@@ -46,7 +46,7 @@ If the search ends without finding anything, you're back at the start screen. Ch
 
 ## After you claim a box {#after-claim}
 
-On a new FTW box you scan the label's first QR code, choose your assistant and press **Allow** once. The claim page shows your assistant's privacy note and plugin terms, not FTW Cloud's terms.
+When you claim a new FTW box, you choose your assistant and press **Allow** once. The claim page shows your assistant's privacy note and plugin terms, not FTW Cloud's terms.
 
 Afterwards the box page, under **Settings → Access**, reads: "FTW Cloud carries encrypted connections to this box and keeps no copy of your home's data. To use the FTW app away from home, accept FTW Cloud's terms." This does not mean the box forgot your claim. Your assistant works without it. Choose **Accept FTW Cloud's terms** only if you want the app away from home: Sourceful then keeps a readable copy of your energy data, and the terms include project statistics. A box that accepted older terms asks you to accept the current ones instead.
 
