@@ -23,6 +23,12 @@ export default defineConfig({
   markdown: { remarkPlugins: [remarkHeadingAnchors] },
   site: 'https://ftw.energy',
   base: '/docs',
+  // The box's own Wi-Fi setup network is retired (srcfl/ftw#2506): a box
+  // joins Wi-Fi over Bluetooth with the FTW app.
+  redirects: {
+    '/getting-started/wifi': '/docs/getting-started/pairing/#local-box',
+    '/sv/getting-started/wifi': '/docs/sv/getting-started/pairing/#lokal-box',
+  },
   integrations: [
     starlight({
       title: 'FTW Docs',
@@ -52,7 +58,6 @@ export default defineConfig({
           items: [
             { label: 'Overview & Install', translations: { sv: 'Översikt & installation' }, slug: 'getting-started/install' },
             { label: 'Pairing the FTW App', translations: { sv: 'Parkoppla FTW-appen' }, slug: 'getting-started/pairing' },
-            { label: 'Joining your Wi-Fi', translations: { sv: 'Anslut till Wi-Fi' }, slug: 'getting-started/wifi' },
             { label: 'Updating FTW', translations: { sv: 'Uppdatera FTW' }, slug: 'getting-started/updating' },
             { label: 'Home Assistant', translations: { sv: 'Home Assistant' }, slug: 'getting-started/home-assistant' },
           ],
